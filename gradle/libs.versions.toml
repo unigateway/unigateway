@@ -1,6 +1,7 @@
 [versions]
-kotlin = "1.9.25" # need micronaut 5.x to upgrade to kotlin 2.x
-micronaut = "4.8.3"
+kotlin = "2.1.21"
+ksp = "2.1.21-2.0.2" # must match the kotlin version
+micronaut = "4.10.28"
 
 
 
