@@ -4,6 +4,7 @@ import io.micronaut.context.ApplicationContext
 import io.micronaut.context.event.ApplicationEventListener
 import io.micronaut.context.event.StartupEvent
 import io.micronaut.core.order.Ordered
+import io.micronaut.runtime.context.scope.refresh.RefreshEvent
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import spock.lang.Specification
@@ -25,6 +26,26 @@ class WebSocketLogAppenderTest extends Specification {
 
     then:
     lastLogMessages(context).contains(LoggingStartupListener.MESSAGE)
+
+    cleanup:
+    context?.close()
+  }
+
+  def "should keep collecting logs when logging configuration is reloaded"() {
+    given: "log levels set with properties, which makes Micronaut reset Logback on startup and on every refresh"
+    def earliestStartupListener = new LoggingStartupListener()
+    ApplicationContext context = ApplicationContext.builder()
+      .environments("test")
+      .properties(["gateway.mqtt.enabled": "false", "logger.levels.com.mqgateway": "DEBUG"])
+      .singletons(earliestStartupListener)
+      .start()
+
+    when:
+    context.publishEvent(new RefreshEvent())
+    LoggingStartupListener.LOGGER.info("Logged after logging configuration reload")
+
+    then:
+    lastLogMessages(context).containsAll([LoggingStartupListener.MESSAGE, "Logged after logging configuration reload"])
 
     cleanup:
     context?.close()
