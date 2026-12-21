@@ -14,7 +14,9 @@ val VERSION: Version =
     "unigateway",
   )
 
-class ConfigurationJacksonModule(connectorFactory: ConnectorFactory<*>) : SimpleModule("UniGatewayModule", VERSION) {
+class ConfigurationJacksonModule(
+  connectorFactory: ConnectorFactory<*>,
+) : SimpleModule("UniGatewayModule", VERSION) {
   init {
     addDeserializer(Connector::class.java, ConnectorDeserializer(connectorFactory))
   }

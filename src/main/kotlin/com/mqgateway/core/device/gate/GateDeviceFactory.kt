@@ -9,15 +9,13 @@ import com.mqgateway.core.device.reedswitch.ReedSwitchDevice
 import com.mqgateway.core.gatewayconfig.DeviceConfiguration
 
 class GateDeviceFactory : DeviceFactory<GateDevice> {
-  override fun deviceType(): DeviceType {
-    return DeviceType.GATE
-  }
+  override fun deviceType(): DeviceType = DeviceType.GATE
 
   override fun create(
     deviceConfiguration: DeviceConfiguration,
     devices: Set<Device>,
-  ): GateDevice {
-    return if (listOf("stopButton", "openButton", "closeButton").all { deviceConfiguration.internalDevices.containsKey(it) }) {
+  ): GateDevice =
+    if (listOf("stopButton", "openButton", "closeButton").all { deviceConfiguration.internalDevices.containsKey(it) }) {
       createThreeButtonGateDevice(deviceConfiguration, devices)
     } else if (deviceConfiguration.internalDevices.containsKey("actionButton")) {
       createSingleButtonGateDevice(deviceConfiguration, devices)
@@ -27,7 +25,6 @@ class GateDeviceFactory : DeviceFactory<GateDevice> {
         "Gate device should have either three buttons defined (stopButton, openButton, closeButton) or single (actionButton)",
       )
     }
-  }
 
   private fun createThreeButtonGateDevice(
     deviceConfiguration: DeviceConfiguration,

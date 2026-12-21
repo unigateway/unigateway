@@ -193,8 +193,8 @@ class ShutterDevice(
   private fun calculateTargetPosition(
     propertyId: String,
     newValue: String,
-  ): Int? {
-    return when (propertyId) {
+  ): Int? =
+    when (propertyId) {
       STATE.toString() -> {
         when (newValue) {
           Command.OPEN.name -> POSITION_OPEN
@@ -203,33 +203,43 @@ class ShutterDevice(
           else -> null
         }
       }
+
       POSITION.toString() -> {
         newValue.toIntOrNull()
       }
+
       else -> {
         LOGGER.warn { "Trying to change unsupported property '$id.$propertyId'" }
         null
       }
     }
-  }
 
-  private fun calculateActualCurrentPosition(): Int {
-    return when (state) {
-      State.OPEN -> currentPosition!!
-      State.CLOSED -> currentPosition!!
+  private fun calculateActualCurrentPosition(): Int =
+    when (state) {
+      State.OPEN -> {
+        currentPosition!!
+      }
+
+      State.CLOSED -> {
+        currentPosition!!
+      }
+
       State.OPENING -> {
         val moveTimeMs = Duration.between(moveStartTime, Instant.now(clock)).toMillis()
         val percentageMoved: Int = ((moveTimeMs.toFloat() / fullOpenTimeMs) * 100).toInt()
         min(currentPosition!! + percentageMoved, 100)
       }
+
       State.CLOSING -> {
         val moveTimeMs = Duration.between(moveStartTime, Instant.now(clock)).toMillis()
         val percentageMoved: Int = ((moveTimeMs.toFloat() / fullCloseTimeMs) * 100).toInt()
         max(currentPosition!! - percentageMoved, 0)
       }
-      State.UNKNOWN -> throw IllegalStateException("Shutter $id is in state: $state which is unexpected. Unable to continue.")
+
+      State.UNKNOWN -> {
+        throw IllegalStateException("Shutter $id is in state: $state which is unexpected. Unable to continue.")
+      }
     }
-  }
 
   private fun goDown() {
     upDownRelay.changeState(RelayState.OPEN)
@@ -253,13 +263,12 @@ class ShutterDevice(
     state = currentState(currentPosition!!)
   }
 
-  private fun currentState(currentPosition: Int): State {
-    return if (currentPosition == POSITION_CLOSED) {
+  private fun currentState(currentPosition: Int): State =
+    if (currentPosition == POSITION_CLOSED) {
       State.CLOSED
     } else {
       State.OPEN
     }
-  }
 
   fun setStoppingTimerForTests(timer: Timer) {
     this.stoppingTimer = timer
@@ -290,7 +299,10 @@ class ShutterDevice(
     UNKNOWN,
   }
 
-  data class Move(val direction: Direction, val time: Duration)
+  data class Move(
+    val direction: Direction,
+    val time: Duration,
+  )
 
   enum class Direction {
     UP,

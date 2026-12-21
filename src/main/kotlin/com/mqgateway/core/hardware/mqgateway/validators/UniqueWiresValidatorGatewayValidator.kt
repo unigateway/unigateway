@@ -13,14 +13,15 @@ class UniqueWiresValidatorGatewayValidator : GatewayValidator {
   override fun validate(gatewayConfiguration: GatewayConfiguration): List<ValidationFailureReason> {
     LOGGER.debug { "Validating that connectors use unique wires among all devices" }
 
-    return gatewayConfiguration.devices.flatMap { device ->
-      device.connectors.filter { (_, connector) -> connector is MqGatewayConnector }.map { (connectorName, connector) ->
-        val mqGatewayConnector = connector as MqGatewayConnector
-        Pair(Pair(device.id, connectorName), Pair(mqGatewayConnector.portNumber, mqGatewayConnector.wireColor))
-      }
-    }
-      .groupBy { (_, portNumberAndWireColor) -> portNumberAndWireColor }
-      .filter { samePortNumberAndWireColorGroup -> samePortNumberAndWireColorGroup.value.size > 1 }.map { (group, value) ->
+    return gatewayConfiguration.devices
+      .flatMap { device ->
+        device.connectors.filter { (_, connector) -> connector is MqGatewayConnector }.map { (connectorName, connector) ->
+          val mqGatewayConnector = connector as MqGatewayConnector
+          Pair(Pair(device.id, connectorName), Pair(mqGatewayConnector.portNumber, mqGatewayConnector.wireColor))
+        }
+      }.groupBy { (_, portNumberAndWireColor) -> portNumberAndWireColor }
+      .filter { samePortNumberAndWireColorGroup -> samePortNumberAndWireColorGroup.value.size > 1 }
+      .map { (group, value) ->
         val (portNumber, wireColor) = group
         val connectorsList = value.map { it.first }
         MqGatewayWiresNotUnique(portNumber, wireColor, connectorsList)

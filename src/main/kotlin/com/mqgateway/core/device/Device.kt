@@ -76,16 +76,20 @@ abstract class Device(
   open fun change(
     propertyId: String,
     newValue: String,
-  ) {
-    throw UnsupportedStateChangeException(id, propertyId)
-  }
+  ): Unit = throw UnsupportedStateChangeException(id, propertyId)
 
-  fun getProperty(propertyType: DevicePropertyType): DeviceProperty {
-    return properties.find { it.type == propertyType } ?: throw PropertyNotFoundException(propertyType, properties)
-  }
+  fun getProperty(propertyType: DevicePropertyType): DeviceProperty =
+    properties.find {
+      it.type == propertyType
+    } ?: throw PropertyNotFoundException(propertyType, properties)
 }
 
-class UnsupportedStateChangeException(deviceId: String, propertyId: String) : Exception("deviceId=$deviceId, propertyId=$propertyId")
+class UnsupportedStateChangeException(
+  deviceId: String,
+  propertyId: String,
+) : Exception("deviceId=$deviceId, propertyId=$propertyId")
 
-class PropertyNotFoundException(propertyType: DevicePropertyType, properties: Set<DeviceProperty>) :
-  Exception("Property of type: $propertyType not found for device. Available properties: $properties")
+class PropertyNotFoundException(
+  propertyType: DevicePropertyType,
+  properties: Set<DeviceProperty>,
+) : Exception("Property of type: $propertyType not found for device. Available properties: $properties")

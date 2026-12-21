@@ -15,4 +15,6 @@ fun interface SerialDataEventListener {
   fun dataReceived(event: SerialDataEvent)
 }
 
-data class SerialDataEvent(val data: String)
+data class SerialDataEvent(
+  val data: String,
+)

@@ -34,4 +34,7 @@ class ConfigValidator(
   }
 }
 
-data class ValidationResult(val succeeded: Boolean, val failureReasons: List<ValidationFailureReason> = emptyList())
+data class ValidationResult(
+  val succeeded: Boolean,
+  val failureReasons: List<ValidationFailureReason> = emptyList(),
+)

@@ -6,7 +6,9 @@ import com.mqgateway.core.io.BinaryState
 import com.mqgateway.core.io.BinaryStateChangeEvent
 import com.mqgateway.core.io.BinaryStateListener
 
-class SimulatedBinaryInput(initialState: BinaryState) : BinaryInput {
+class SimulatedBinaryInput(
+  initialState: BinaryState,
+) : BinaryInput {
   private var state: BinaryState = initialState
   private val listeners: MutableList<BinaryStateListener> = mutableListOf()
 
@@ -42,6 +44,8 @@ class SimulatedBinaryOutput : BinaryOutput {
   fun getState(): BinaryState = state ?: throw IllegalStateException("Should never ask for the value if it was not set before")
 }
 
-data class SimulatedBinaryStateChangeEvent(val newState: BinaryState) : BinaryStateChangeEvent {
+data class SimulatedBinaryStateChangeEvent(
+  val newState: BinaryState,
+) : BinaryStateChangeEvent {
   override fun newState() = newState
 }

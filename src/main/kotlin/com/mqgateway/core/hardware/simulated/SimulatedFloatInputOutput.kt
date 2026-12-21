@@ -5,7 +5,9 @@ import com.mqgateway.core.io.FloatOutput
 import com.mqgateway.core.io.FloatValueChangeEvent
 import com.mqgateway.core.io.FloatValueListener
 
-class SimulatedFloatInput(initialValue: Float) : FloatInput {
+class SimulatedFloatInput(
+  initialValue: Float,
+) : FloatInput {
   private var value: Float = initialValue
   private val listeners: MutableList<FloatValueListener> = mutableListOf()
 
@@ -32,6 +34,8 @@ class SimulatedFloatOutput : FloatOutput {
   fun getValue(): Float = value ?: throw IllegalStateException("Should never ask for the value if it was not set before")
 }
 
-data class SimulatedFloatValueChangeEvent(val newValue: Float) : FloatValueChangeEvent {
+data class SimulatedFloatValueChangeEvent(
+  val newValue: Float,
+) : FloatValueChangeEvent {
   override fun newValue() = newValue
 }

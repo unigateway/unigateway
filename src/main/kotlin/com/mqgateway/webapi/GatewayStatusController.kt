@@ -20,8 +20,8 @@ open class GatewayStatusController(
   private val updateChecker: UpdateChecker,
 ) {
   @Get
-  fun getStatus(): GatewayStatusResource {
-    return GatewayStatusResource(
+  fun getStatus(): GatewayStatusResource =
+    GatewayStatusResource(
       cpuTemperature = systemInfoProvider.getCpuTemperature(),
       freeMemoryBytes = systemInfoProvider.getMemoryFree(),
       uptimeSeconds = systemInfoProvider.getUptime().toMillis() / 1000,
@@ -31,7 +31,6 @@ open class GatewayStatusController(
       firmwareVersion = gatewayApplicationProperties.appVersion,
       mqGatewayLatestVersion = updateChecker.getLatestVersionInfo(),
     )
-  }
 }
 
 @Serdeable

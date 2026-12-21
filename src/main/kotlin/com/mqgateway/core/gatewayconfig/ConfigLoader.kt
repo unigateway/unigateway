@@ -52,11 +52,11 @@ class ConfigLoader(
     return if (hashFile.isFile) hashFile.readText() else null
   }
 
-  private fun calculateHash(byteArray: ByteArray): String {
-    return MessageDigest.getInstance(HASH_ALGORITHM)
+  private fun calculateHash(byteArray: ByteArray): String =
+    MessageDigest
+      .getInstance(HASH_ALGORITHM)
       .digest(byteArray)
       .fold("", { str, it -> str + "%02x".format(it) })
-  }
 
   private fun validateConfigurationAgainstJsonSchema(gatewayConfigJsonNode: JsonNode) {
     val validAgainstJsonSchema = configValidator.validateAgainstJsonSchema(gatewayConfigJsonNode)
@@ -82,5 +82,7 @@ class ConfigLoader(
     }
   }
 
-  class ValidationFailedException(message: String) : Exception(message)
+  class ValidationFailedException(
+    message: String,
+  ) : Exception(message)
 }

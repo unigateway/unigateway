@@ -7,7 +7,9 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 
 private val LOGGER = KotlinLogging.logger {}
 
-class GatewayHomieReceiver(private val gatewayDeviceRegistry: DeviceRegistry) : HomieReceiver {
+class GatewayHomieReceiver(
+  private val gatewayDeviceRegistry: DeviceRegistry,
+) : HomieReceiver {
   override fun initProperty(
     nodeId: String,
     propertyId: String,
@@ -33,4 +35,6 @@ class GatewayHomieReceiver(private val gatewayDeviceRegistry: DeviceRegistry) : 
   }
 }
 
-class DeviceNotFoundException(deviceId: String) : Exception("Device with id '$deviceId' not found in device registry")
+class DeviceNotFoundException(
+  deviceId: String,
+) : Exception("Device with id '$deviceId' not found in device registry")

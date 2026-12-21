@@ -10,9 +10,7 @@ import com.mqgateway.core.io.provider.InputOutputProvider
 class TemperatureDeviceFactory(
   private val ioProvider: InputOutputProvider<*>,
 ) : DeviceFactory<TemperatureDevice> {
-  override fun deviceType(): DeviceType {
-    return DeviceType.TEMPERATURE
-  }
+  override fun deviceType(): DeviceType = DeviceType.TEMPERATURE
 
   override fun create(
     deviceConfiguration: DeviceConfiguration,

@@ -30,7 +30,5 @@ class DeviceRegistryFactory(
     return DeviceRegistry(setOf(gatewayDevice) + configuredDevices)
   }
 
-  private fun isComplexDevice(deviceConfiguration: DeviceConfiguration): Boolean {
-    return deviceConfiguration.internalDevices.isNotEmpty()
-  }
+  private fun isComplexDevice(deviceConfiguration: DeviceConfiguration): Boolean = deviceConfiguration.internalDevices.isNotEmpty()
 }

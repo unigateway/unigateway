@@ -10,15 +10,11 @@ import javax.jmdns.JmDNS
 @Factory
 class MdnsDiscoveryFactory {
   @Singleton
-  fun jmDns(): JmDNS {
-    return JmDNS.create(Inet4Address.getLocalHost())
-  }
+  fun jmDns(): JmDNS = JmDNS.create(Inet4Address.getLocalHost())
 
   @Singleton
   fun multicastDnsServiceDiscovery(
     jmDNS: JmDNS,
     gatewayConfiguration: GatewayConfiguration,
-  ): MulticastDnsServiceDiscovery {
-    return MulticastDnsServiceDiscovery(jmDNS, gatewayConfiguration.name)
-  }
+  ): MulticastDnsServiceDiscovery = MulticastDnsServiceDiscovery(jmDNS, gatewayConfiguration.name)
 }

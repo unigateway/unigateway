@@ -42,9 +42,7 @@ class JCommSerial : Serial {
 private class DataReceivedEventListener : SerialPortDataListener {
   private val listeners = mutableListOf<SerialDataEventListener>()
 
-  override fun getListeningEvents(): Int {
-    return SerialPort.LISTENING_EVENT_DATA_RECEIVED
-  }
+  override fun getListeningEvents(): Int = SerialPort.LISTENING_EVENT_DATA_RECEIVED
 
   override fun serialEvent(event: SerialPortEvent) {
     val data = String(event.receivedData).trimEnd()

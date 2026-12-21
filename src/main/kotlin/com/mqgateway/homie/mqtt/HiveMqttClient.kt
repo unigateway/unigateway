@@ -4,12 +4,15 @@ import com.hivemq.client.mqtt.datatypes.MqttQos
 import com.hivemq.client.mqtt.mqtt3.Mqtt3BlockingClient
 import com.hivemq.client.mqtt.exceptions.MqttClientStateException as HiveMqttClientStateException
 
-class HiveMqttClient(private val mqttClient: Mqtt3BlockingClient) : MqttClient {
+class HiveMqttClient(
+  private val mqttClient: Mqtt3BlockingClient,
+) : MqttClient {
   override fun connect(
     willMessage: MqttMessage,
     cleanSession: Boolean,
   ) {
-    mqttClient.connectWith()
+    mqttClient
+      .connectWith()
       .cleanSession(cleanSession)
       .willPublish()
       .topic(willMessage.topic)
@@ -22,7 +25,8 @@ class HiveMqttClient(private val mqttClient: Mqtt3BlockingClient) : MqttClient {
 
   override fun publishSync(mqttMessage: MqttMessage) {
     try {
-      mqttClient.publishWith()
+      mqttClient
+        .publishWith()
         .topic(mqttMessage.topic)
         .payload(mqttMessage.payload.toByteArray())
         .retain(mqttMessage.retain)
@@ -34,7 +38,8 @@ class HiveMqttClient(private val mqttClient: Mqtt3BlockingClient) : MqttClient {
   }
 
   override fun publishAsync(mqttMessage: MqttMessage) {
-    mqttClient.toAsync()
+    mqttClient
+      .toAsync()
       .publishWith()
       .topic(mqttMessage.topic)
       .payload(mqttMessage.payload.toByteArray())
@@ -63,8 +68,10 @@ class HiveMqttClient(private val mqttClient: Mqtt3BlockingClient) : MqttClient {
     topicFilter: String,
     callback: (MqttMessage) -> Unit,
   ) {
-    mqttClient.toAsync()
-      .subscribeWith().topicFilter(topicFilter)
+    mqttClient
+      .toAsync()
+      .subscribeWith()
+      .topicFilter(topicFilter)
       .callback { callback(MqttMessage(it.topic.toString(), String(it.payloadAsBytes), it.qos.code, it.isRetain)) }
       .send()
   }

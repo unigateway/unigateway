@@ -10,9 +10,7 @@ import com.mqgateway.core.io.provider.InputOutputProvider
 class HumidityDeviceFactory(
   private val ioProvider: InputOutputProvider<*>,
 ) : DeviceFactory<HumidityDevice> {
-  override fun deviceType(): DeviceType {
-    return DeviceType.HUMIDITY
-  }
+  override fun deviceType(): DeviceType = DeviceType.HUMIDITY
 
   override fun create(
     deviceConfiguration: DeviceConfiguration,

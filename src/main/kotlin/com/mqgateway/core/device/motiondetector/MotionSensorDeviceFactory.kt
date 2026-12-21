@@ -11,9 +11,7 @@ import com.mqgateway.core.io.provider.InputOutputProvider
 class MotionSensorDeviceFactory(
   private val ioProvider: InputOutputProvider<*>,
 ) : DeviceFactory<MotionSensorDevice> {
-  override fun deviceType(): DeviceType {
-    return DeviceType.MOTION_DETECTOR
-  }
+  override fun deviceType(): DeviceType = DeviceType.MOTION_DETECTOR
 
   override fun create(
     deviceConfiguration: DeviceConfiguration,

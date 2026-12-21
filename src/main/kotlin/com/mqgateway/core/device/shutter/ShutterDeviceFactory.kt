@@ -10,9 +10,7 @@ import com.mqgateway.core.device.switchbutton.SwitchButtonDevice
 import com.mqgateway.core.gatewayconfig.DeviceConfiguration
 
 class ShutterDeviceFactory : DeviceFactory<ShutterDevice> {
-  override fun deviceType(): DeviceType {
-    return DeviceType.SHUTTER
-  }
+  override fun deviceType(): DeviceType = DeviceType.SHUTTER
 
   override fun create(
     deviceConfiguration: DeviceConfiguration,

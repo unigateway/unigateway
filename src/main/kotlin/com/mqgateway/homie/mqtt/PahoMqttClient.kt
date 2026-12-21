@@ -8,7 +8,9 @@ import org.eclipse.paho.client.mqttv3.MqttClient as PahoClient
 
 private val LOGGER = KotlinLogging.logger {}
 
-class PahoMqttClient(private val mqttClient: PahoClient) : MqttClient {
+class PahoMqttClient(
+  private val mqttClient: PahoClient,
+) : MqttClient {
   override fun connect(
     willMessage: MqttMessage,
     cleanSession: Boolean,

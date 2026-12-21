@@ -15,7 +15,8 @@ class HomeAssistantPublisher(
     rootTopic: String,
     commonNodeId: String,
   ) {
-    HomeAssistantComponentType.values()
+    HomeAssistantComponentType
+      .values()
       .map { it.value }
       .flatMap { haComponentType ->
         mqttClient.findAllSubtopicsWithRetainedMessages("$rootTopic/$haComponentType/$commonNodeId")
@@ -30,13 +31,14 @@ class HomeAssistantPublisher(
     rootTopic: String,
     components: List<HomeAssistantComponent>,
   ) {
-    components.map { component ->
-      val topic = "$rootTopic/${component.componentType.value}/${component.properties.nodeId}/${component.properties.objectId}/config"
-      val payload = objectMapper.writeValueAsString(component)
-      MqttMessage(topic, payload, 1, true)
-    }.forEach { mqttMessage ->
-      LOGGER.debug { "Publishing MQTT message: $mqttMessage" }
-      mqttClient.publishSync(mqttMessage)
-    }
+    components
+      .map { component ->
+        val topic = "$rootTopic/${component.componentType.value}/${component.properties.nodeId}/${component.properties.objectId}/config"
+        val payload = objectMapper.writeValueAsString(component)
+        MqttMessage(topic, payload, 1, true)
+      }.forEach { mqttMessage ->
+        LOGGER.debug { "Publishing MQTT message: $mqttMessage" }
+        mqttClient.publishSync(mqttMessage)
+      }
   }
 }

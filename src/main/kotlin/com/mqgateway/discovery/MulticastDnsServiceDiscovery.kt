@@ -12,7 +12,10 @@ import javax.jmdns.ServiceListener
 
 private val LOGGER = KotlinLogging.logger {}
 
-class MulticastDnsServiceDiscovery(private val jmDns: JmDNS, private val gatewayName: String) : ApplicationEventListener<ServerStartupEvent> {
+class MulticastDnsServiceDiscovery(
+  private val jmDns: JmDNS,
+  private val gatewayName: String,
+) : ApplicationEventListener<ServerStartupEvent> {
   private val gateways: MutableMap<String, MqGateway> = mutableMapOf()
   private var portNumber: Int? = null
 
@@ -24,9 +27,7 @@ class MulticastDnsServiceDiscovery(private val jmDns: JmDNS, private val gateway
     LOGGER.info { "Multi-cast service discovery started" }
   }
 
-  fun getGateways(): List<MqGateway> {
-    return gateways.values.toList()
-  }
+  fun getGateways(): List<MqGateway> = gateways.values.toList()
 
   private inner class MultiCaseDnsListener : ServiceListener {
     override fun serviceAdded(event: ServiceEvent) {
@@ -51,4 +52,8 @@ class MulticastDnsServiceDiscovery(private val jmDns: JmDNS, private val gateway
 }
 
 @Serdeable
-data class MqGateway(val name: String, val ipAddress: InetAddress, val portNumber: Int)
+data class MqGateway(
+  val name: String,
+  val ipAddress: InetAddress,
+  val portNumber: Int,
+)

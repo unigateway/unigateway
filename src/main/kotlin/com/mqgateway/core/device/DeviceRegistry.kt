@@ -2,7 +2,9 @@ package com.mqgateway.core.device
 
 import com.mqgateway.core.device.unigateway.UniGatewayDevice
 
-class DeviceRegistry(val devices: Set<Device>) {
+class DeviceRegistry(
+  val devices: Set<Device>,
+) {
   fun getById(deviceId: String): Device? = devices.find { it.id == deviceId }
 
   fun filterByType(type: DeviceType): List<Device> = devices.filter { it.type == type }

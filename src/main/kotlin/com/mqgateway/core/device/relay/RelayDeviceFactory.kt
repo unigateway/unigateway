@@ -11,9 +11,7 @@ import com.mqgateway.core.io.provider.InputOutputProvider
 class RelayDeviceFactory(
   private val ioProvider: InputOutputProvider<*>,
 ) : DeviceFactory<RelayDevice> {
-  override fun deviceType(): DeviceType {
-    return DeviceType.RELAY
-  }
+  override fun deviceType(): DeviceType = DeviceType.RELAY
 
   override fun create(
     deviceConfiguration: DeviceConfiguration,

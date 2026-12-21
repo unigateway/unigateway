@@ -37,11 +37,7 @@ class FastConfigurationSerializer(
       serializersModule = baseConnectorModule + customConnectorSerializerModule
     }
 
-  fun encode(gatewayConfiguration: GatewayConfiguration): ByteArray {
-    return format.encodeToByteArray(gatewayConfiguration)
-  }
+  fun encode(gatewayConfiguration: GatewayConfiguration): ByteArray = format.encodeToByteArray(gatewayConfiguration)
 
-  fun decode(bytes: ByteArray): GatewayConfiguration {
-    return format.decodeFromByteArray(bytes)
-  }
+  fun decode(bytes: ByteArray): GatewayConfiguration = format.decodeFromByteArray(bytes)
 }

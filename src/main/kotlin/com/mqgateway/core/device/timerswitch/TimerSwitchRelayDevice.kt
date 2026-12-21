@@ -24,19 +24,18 @@ class TimerSwitchRelayDevice(
   state: BinaryOutput,
   private val scheduler: TimersScheduler,
   config: Map<String, String> = emptyMap(),
-) :
-  DigitalOutputDevice(
-      id,
-      name,
-      DeviceType.TIMER_SWITCH,
-      state,
-      setOf(
-        DeviceProperty(STATE, DataType.ENUM, "ON,OFF", retained = true),
-        DeviceProperty(TIMER, DataType.INTEGER, "0:1440", settable = true, retained = true, unit = DataUnit.SECOND),
-      ),
-      config,
+) : DigitalOutputDevice(
+    id,
+    name,
+    DeviceType.TIMER_SWITCH,
+    state,
+    setOf(
+      DeviceProperty(STATE, DataType.ENUM, "ON,OFF", retained = true),
+      DeviceProperty(TIMER, DataType.INTEGER, "0:1440", settable = true, retained = true, unit = DataUnit.SECOND),
     ),
-    TimersScheduler.SchedulableTimer {
+    config,
+  ),
+  TimersScheduler.SchedulableTimer {
   private var turnOffTime: LocalDateTime = LocalDateTime.now()
 
   private fun changeRelayState(newState: TimerSwitchRelayState) {

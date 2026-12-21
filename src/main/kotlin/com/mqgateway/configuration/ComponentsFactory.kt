@@ -48,9 +48,7 @@ internal class ComponentsFactory {
   fun configValidator(
     @Named("yamlObjectMapper") yamlObjectMapper: ObjectMapper,
     gatewaySystemProperties: GatewaySystemProperties,
-  ): JsonSchemaValidator {
-    return JsonSchemaValidator(yamlObjectMapper, gatewaySystemProperties)
-  }
+  ): JsonSchemaValidator = JsonSchemaValidator(yamlObjectMapper, gatewaySystemProperties)
 
   @Singleton
   fun configValidator(
@@ -70,23 +68,17 @@ internal class ComponentsFactory {
   @Singleton
   fun yamlParser(
     @Named("yamlObjectMapper") yamlObjectMapper: ObjectMapper,
-  ): YamlParser {
-    return YamlParser(yamlObjectMapper)
-  }
+  ): YamlParser = YamlParser(yamlObjectMapper)
 
   @Singleton
-  fun fastConfigurationSerializer(serializersModule: SerializersModule): FastConfigurationSerializer {
-    return FastConfigurationSerializer(serializersModule)
-  }
+  fun fastConfigurationSerializer(serializersModule: SerializersModule): FastConfigurationSerializer = FastConfigurationSerializer(serializersModule)
 
   @Singleton
   fun gatewayConfigLoader(
     yamlParser: YamlParser,
     fastConfigurationSerializer: FastConfigurationSerializer,
     configValidator: ConfigValidator,
-  ): ConfigLoader {
-    return ConfigLoader(yamlParser, fastConfigurationSerializer, configValidator)
-  }
+  ): ConfigLoader = ConfigLoader(yamlParser, fastConfigurationSerializer, configValidator)
 
   @Singleton
   @Named("jsonObjectMapper")
@@ -113,45 +105,33 @@ internal class ComponentsFactory {
   fun gatewayConfiguration(
     gatewayApplicationProperties: GatewayApplicationProperties,
     gatewayConfigLoader: ConfigLoader,
-  ): GatewayConfiguration {
-    return gatewayConfigLoader.load(gatewayApplicationProperties.configPath)
-  }
+  ): GatewayConfiguration = gatewayConfigLoader.load(gatewayApplicationProperties.configPath)
 
   @Singleton
   fun gatewayConfigurationService(
     configValidator: ConfigValidator,
     gatewayApplicationProperties: GatewayApplicationProperties,
     @Named("yamlObjectMapper") yamlObjectMapper: ObjectMapper,
-  ): GatewayConfigurationService {
-    return GatewayConfigurationService(configValidator, gatewayApplicationProperties.configPath, yamlObjectMapper)
-  }
+  ): GatewayConfigurationService = GatewayConfigurationService(configValidator, gatewayApplicationProperties.configPath, yamlObjectMapper)
 
   @Singleton
   fun deviceFactoryProvider(
     inputOutputProvider: InputOutputProvider<*>,
     timersScheduler: TimersScheduler,
     systemInfoProvider: SystemInfoProvider,
-  ): DeviceFactoryProvider {
-    return DeviceFactoryProvider(inputOutputProvider, timersScheduler, systemInfoProvider)
-  }
+  ): DeviceFactoryProvider = DeviceFactoryProvider(inputOutputProvider, timersScheduler, systemInfoProvider)
 
   @Singleton
-  fun deviceRegistryFactory(deviceFactoryProvider: DeviceFactoryProvider): DeviceRegistryFactory {
-    return DeviceRegistryFactory(deviceFactoryProvider)
-  }
+  fun deviceRegistryFactory(deviceFactoryProvider: DeviceFactoryProvider): DeviceRegistryFactory = DeviceRegistryFactory(deviceFactoryProvider)
 
   @Singleton
   fun deviceRegistry(
     deviceRegistryFactory: DeviceRegistryFactory,
     gatewayConfiguration: GatewayConfiguration,
-  ): DeviceRegistry {
-    return deviceRegistryFactory.create(gatewayConfiguration)
-  }
+  ): DeviceRegistry = deviceRegistryFactory.create(gatewayConfiguration)
 
   @Singleton
-  fun mySensorsConnectorFactory(): MySensorsConnectorFactory {
-    return MySensorsConnectorFactory()
-  }
+  fun mySensorsConnectorFactory(): MySensorsConnectorFactory = MySensorsConnectorFactory()
 
   @Singleton
   @Requires(property = "gateway.system.mysensors.enabled", value = "true")
@@ -164,34 +144,25 @@ internal class ComponentsFactory {
 
   @Singleton
   @Requires(property = "gateway.system.mysensors.enabled", value = "true")
-  fun mySensorsInputOutputProvider(mySensorsSerialConnection: MySensorsSerialConnection): MySensorsInputOutputProvider {
-    return DefaultMySensorsInputOutputProvider(mySensorsSerialConnection)
-  }
+  fun mySensorsInputOutputProvider(mySensorsSerialConnection: MySensorsSerialConnection): MySensorsInputOutputProvider =
+    DefaultMySensorsInputOutputProvider(mySensorsSerialConnection)
 
   @Singleton
   @Requires(property = "gateway.system.mysensors.enabled", value = "false")
-  fun mySensorsInputOutputProvider(): MySensorsInputOutputProvider {
-    return DisabledMySensorsInputOutputProvider()
-  }
+  fun mySensorsInputOutputProvider(): MySensorsInputOutputProvider = DisabledMySensorsInputOutputProvider()
 
   @Singleton
   fun <T : HardwareConnector> connectorFactory(
     mySensorsConnectorFactory: MySensorsConnectorFactory,
     hardwareConnectorFactory: HardwareConnectorFactory<T>,
-  ): ConnectorFactory<T> {
-    return ConnectorFactory(mySensorsConnectorFactory, hardwareConnectorFactory)
-  }
+  ): ConnectorFactory<T> = ConnectorFactory(mySensorsConnectorFactory, hardwareConnectorFactory)
 
   @Singleton
   fun <T : HardwareConnector> inputOutputProvider(
     hardwareInputOutputProvider: HardwareInputOutputProvider<T>,
     mySensorsInputOutputProvider: MySensorsInputOutputProvider,
-  ): InputOutputProvider<T> {
-    return InputOutputProvider(hardwareInputOutputProvider, mySensorsInputOutputProvider)
-  }
+  ): InputOutputProvider<T> = InputOutputProvider(hardwareInputOutputProvider, mySensorsInputOutputProvider)
 
   @Singleton
-  fun systemInfoProvider(): SystemInfoProvider {
-    return OshiSystemInfoProvider()
-  }
+  fun systemInfoProvider(): SystemInfoProvider = OshiSystemInfoProvider()
 }

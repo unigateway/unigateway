@@ -118,35 +118,33 @@ class MqGatewayMcpExpander(
     return ExpanderState(gpioABits, gpioBBits)
   }
 
-  private fun toBits(byte: Byte): List<BinaryState> {
-    return (0 until Byte.SIZE_BITS).map {
+  private fun toBits(byte: Byte): List<BinaryState> =
+    (0 until Byte.SIZE_BITS).map {
       getBit(byte, it)
     }
-  }
 
   private fun getBit(
     byte: Byte,
     position: Int,
-  ): BinaryState {
-    return if ((byte.toInt() shl position.inv()) < 0) {
+  ): BinaryState =
+    if ((byte.toInt() shl position.inv()) < 0) {
       HIGH
     } else {
       LOW
     }
-  }
 
-  private data class ExpanderState(private val gpioABits: List<BinaryState>, private val gpioBBits: List<BinaryState>) {
-    fun getState(gpioNumber: Int): BinaryState {
-      return if (gpioNumber <= 7) {
+  private data class ExpanderState(
+    private val gpioABits: List<BinaryState>,
+    private val gpioBBits: List<BinaryState>,
+  ) {
+    fun getState(gpioNumber: Int): BinaryState =
+      if (gpioNumber <= 7) {
         gpioABits[gpioNumber]
       } else {
         gpioBBits[gpioNumber % 8]
       }
-    }
 
-    fun getPinStates(): List<BinaryState> {
-      return gpioABits + gpioBBits
-    }
+    fun getPinStates(): List<BinaryState> = gpioABits + gpioBBits
   }
 
   companion object {
@@ -168,9 +166,15 @@ enum class GpioType {
   OUTPUT,
 }
 
-class McpExpanderPinAlreadyInUseException(val gpioNumber: Int, val gpioType: GpioType) :
-  RuntimeException("Gpio '$gpioNumber' has been already used as ${gpioType.name}")
+class McpExpanderPinAlreadyInUseException(
+  val gpioNumber: Int,
+  val gpioType: GpioType,
+) : RuntimeException("Gpio '$gpioNumber' has been already used as ${gpioType.name}")
 
-class McpExpanderAlreadyStartedException(message: String) : RuntimeException(message)
+class McpExpanderAlreadyStartedException(
+  message: String,
+) : RuntimeException(message)
 
-class IncorrectGpioTypeException(message: String) : RuntimeException(message)
+class IncorrectGpioTypeException(
+  message: String,
+) : RuntimeException(message)

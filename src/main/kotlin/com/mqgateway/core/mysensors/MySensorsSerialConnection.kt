@@ -6,18 +6,23 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 
 private val LOGGER = KotlinLogging.logger {}
 
-class MySensorsSerialConnection(private val serial: Serial, private val messageParser: MySensorMessageSerializer) {
+class MySensorsSerialConnection(
+  private val serial: Serial,
+  private val messageParser: MySensorMessageSerializer,
+) {
   private val listeners: MutableMap<Int, MutableMap<Int, MutableList<MySensorsSerialListener>>> = mutableMapOf()
 
   init {
     serial.addListener { event: SerialDataEvent ->
-      event.data.split("\n")
+      event.data
+        .split("\n")
         .filter { it.isNotBlank() }
         .map { messageString ->
           LOGGER.info { "Received Serial message: $messageString" }
           messageParser.deserialize(messageString)
         }.forEach { message ->
-          listeners[message.nodeId]?.get(message.childSensorId)
+          listeners[message.nodeId]
+            ?.get(message.childSensorId)
             ?.forEach { it.onMessageReceived(message) }
         }
     }

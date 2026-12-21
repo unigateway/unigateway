@@ -12,9 +12,7 @@ class TimerSwitchRelayDeviceFactory(
   private val ioProvider: InputOutputProvider<*>,
   private val timersScheduler: TimersScheduler,
 ) : DeviceFactory<TimerSwitchRelayDevice> {
-  override fun deviceType(): DeviceType {
-    return DeviceType.TIMER_SWITCH
-  }
+  override fun deviceType(): DeviceType = DeviceType.TIMER_SWITCH
 
   override fun create(
     deviceConfiguration: DeviceConfiguration,

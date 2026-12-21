@@ -39,7 +39,6 @@ class DeviceFactoryProvider(
       LightDeviceFactory(),
     ).associateBy { it.deviceType() }
 
-  fun getFactory(deviceType: DeviceType): DeviceFactory<*> {
-    return deviceFactories[deviceType] ?: throw IllegalStateException("No factory found for device type: $deviceType")
-  }
+  fun getFactory(deviceType: DeviceType): DeviceFactory<*> =
+    deviceFactories[deviceType] ?: throw IllegalStateException("No factory found for device type: $deviceType")
 }

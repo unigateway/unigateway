@@ -6,22 +6,22 @@ import io.micronaut.context.event.ApplicationEventListener
 import io.micronaut.runtime.event.ApplicationShutdownEvent
 import java.util.EventObject
 
-class HomieListenersRegisteredEventListener(private val homieDevice: HomieDevice) : ApplicationEventListener<EventObject> {
+class HomieListenersRegisteredEventListener(
+  private val homieDevice: HomieDevice,
+) : ApplicationEventListener<EventObject> {
   override fun onApplicationEvent(event: EventObject) {
     homieDevice.connect()
   }
 
-  override fun supports(event: EventObject): Boolean {
-    return event is UpdateListenersRegisteredEvent
-  }
+  override fun supports(event: EventObject): Boolean = event is UpdateListenersRegisteredEvent
 }
 
-class HomieApplicationShutdownEventListener(private val homieDevice: HomieDevice) : ApplicationEventListener<EventObject> {
+class HomieApplicationShutdownEventListener(
+  private val homieDevice: HomieDevice,
+) : ApplicationEventListener<EventObject> {
   override fun onApplicationEvent(event: EventObject) {
     homieDevice.disconnect()
   }
 
-  override fun supports(event: EventObject): Boolean {
-    return event is ApplicationShutdownEvent
-  }
+  override fun supports(event: EventObject): Boolean = event is ApplicationShutdownEvent
 }

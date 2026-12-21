@@ -10,7 +10,8 @@ class ShutterAdditionalConfigValidator : GatewayValidator {
 
     return shutters.flatMap { shutter ->
       val relaysValidationFailures =
-        shutter.internalDevices.filterKeys { it in listOf("stopRelay", "upDownRelay") }
+        shutter.internalDevices
+          .filterKeys { it in listOf("stopRelay", "upDownRelay") }
           .filter { (_, internalDevice) ->
             gatewayConfiguration.deviceById(internalDevice.referenceId)?.type != DeviceType.RELAY
           }.map { (name, internalDevice) ->
@@ -18,7 +19,8 @@ class ShutterAdditionalConfigValidator : GatewayValidator {
           }
 
       val buttonsValidationFailures =
-        shutter.internalDevices.filterKeys { it in listOf("upButton", "downButton") }
+        shutter.internalDevices
+          .filterKeys { it in listOf("upButton", "downButton") }
           .filter { (_, internalDevice) ->
             gatewayConfiguration.deviceById(internalDevice.referenceId)?.type != DeviceType.SWITCH_BUTTON
           }.map { (name, internalDevice) ->
@@ -34,9 +36,8 @@ class ShutterAdditionalConfigValidator : GatewayValidator {
     val referenceName: String,
     val referencedDeviceId: String,
   ) : ValidationFailureReason() {
-    override fun getDescription(): String {
-      return "Shutter '${device.name}' has incorrect internal device '$referenceName' referenced to '$referencedDeviceId' It should be RELAY."
-    }
+    override fun getDescription(): String =
+      "Shutter '${device.name}' has incorrect internal device '$referenceName' referenced to '$referencedDeviceId' It should be RELAY."
   }
 
   class NonButtonShutterInternalDevice(
@@ -44,8 +45,7 @@ class ShutterAdditionalConfigValidator : GatewayValidator {
     val referenceName: String,
     val referencedDeviceId: String,
   ) : ValidationFailureReason() {
-    override fun getDescription(): String {
-      return "Shutter '${device.name}' has incorrect internal device '$referenceName' referenced to '$referencedDeviceId' It should be SWITCH_BUTTON."
-    }
+    override fun getDescription(): String =
+      "Shutter '${device.name}' has incorrect internal device '$referenceName' referenced to '$referencedDeviceId' It should be SWITCH_BUTTON."
   }
 }

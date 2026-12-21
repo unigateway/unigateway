@@ -13,22 +13,14 @@ import jakarta.inject.Singleton
 @Requires(property = "gateway.websocket.enabled", value = "true")
 internal class WebSocketFactory {
   @Singleton
-  fun logsWebSocketPublisher(broadcaster: WebSocketBroadcaster): LogsWebSocketPublisher {
-    return LogsWebSocketPublisher(broadcaster)
-  }
+  fun logsWebSocketPublisher(broadcaster: WebSocketBroadcaster): LogsWebSocketPublisher = LogsWebSocketPublisher(broadcaster)
 
   @Singleton
-  fun webSocketLogAppender(logsWebSocketPublisher: LogsWebSocketPublisher): WebSocketLogAppender {
-    return WebSocketLogAppender(logsWebSocketPublisher)
-  }
+  fun webSocketLogAppender(logsWebSocketPublisher: LogsWebSocketPublisher): WebSocketLogAppender = WebSocketLogAppender(logsWebSocketPublisher)
 
   @Singleton
-  fun gatewayDevicesStateHandler(): GatewayDevicesStateHandler {
-    return GatewayDevicesStateHandler()
-  }
+  fun gatewayDevicesStateHandler(): GatewayDevicesStateHandler = GatewayDevicesStateHandler()
 
   @Singleton
-  fun gatewayWebSocketUpdateListener(broadcaster: WebSocketBroadcaster): GatewayWebSocketUpdateListener {
-    return GatewayWebSocketUpdateListener(broadcaster)
-  }
+  fun gatewayWebSocketUpdateListener(broadcaster: WebSocketBroadcaster): GatewayWebSocketUpdateListener = GatewayWebSocketUpdateListener(broadcaster)
 }

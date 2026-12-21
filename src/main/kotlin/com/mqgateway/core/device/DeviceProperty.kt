@@ -42,7 +42,9 @@ enum class DataType {
   DATETIME,
 }
 
-enum class DataUnit(val value: String?) {
+enum class DataUnit(
+  val value: String?,
+) {
   CELSIUS("°C"),
   FAHRENHEIT("°F"),
   DEGREE("°"),

@@ -15,16 +15,15 @@ class HumidityDevice(
   private val input: FloatInput,
   minUpdateIntervalMillis: Long,
   config: Map<String, String> = emptyMap(),
-) :
-  Device(
-      id,
-      name,
-      DeviceType.HUMIDITY,
-      setOf(
-        DeviceProperty(DevicePropertyType.HUMIDITY, DataType.FLOAT, null, unit = DataUnit.PERCENT),
-      ),
-      config,
-    ) {
+) : Device(
+    id,
+    name,
+    DeviceType.HUMIDITY,
+    setOf(
+      DeviceProperty(DevicePropertyType.HUMIDITY, DataType.FLOAT, null, unit = DataUnit.PERCENT),
+    ),
+    config,
+  ) {
   private val callThrottler = CallThrottler(minUpdateIntervalMillis)
 
   override fun initDevice() {

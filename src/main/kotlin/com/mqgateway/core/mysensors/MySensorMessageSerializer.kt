@@ -17,8 +17,8 @@ class MySensorMessageSerializer {
     return Message(nodeIdString.toInt(), childSensorIdString.toInt(), command, ackString == "1", type, payload.trim())
   }
 
-  fun serialize(message: Message): String {
-    return listOf(
+  fun serialize(message: Message): String =
+    listOf(
       message.nodeId.toString(),
       message.childSensorId.toString(),
       message.command.id.toString(),
@@ -26,11 +26,15 @@ class MySensorMessageSerializer {
       message.type.getId().toString(),
       message.payload,
     ).joinToString(";", "", "\n")
-  }
 }
 
 private operator fun <E> List<E>.component6(): E = get(5)
 
-class UnknownCommandException(commandId: String) : Exception("Unknown commandId '$commandId'")
+class UnknownCommandException(
+  commandId: String,
+) : Exception("Unknown commandId '$commandId'")
 
-class UnknownCommandTypeException(command: Command, typeString: String) : RuntimeException("Unknown type '$typeString' for command '$command'")
+class UnknownCommandTypeException(
+  command: Command,
+  typeString: String,
+) : RuntimeException("Unknown type '$typeString' for command '$command'")

@@ -13,7 +13,10 @@ interface MySensorsSerialListener {
   fun onMessageReceived(message: Message)
 }
 
-class MySensorMessageToFloatValueListener(private val floatListener: FloatValueListener, private val type: Type) : MySensorsSerialListener {
+class MySensorMessageToFloatValueListener(
+  private val floatListener: FloatValueListener,
+  private val type: Type,
+) : MySensorsSerialListener {
   override fun onMessageReceived(message: Message) {
     if (message.type == type) {
       floatListener.handle(MySensorFloatValueChangeEvent(message))
@@ -23,13 +26,16 @@ class MySensorMessageToFloatValueListener(private val floatListener: FloatValueL
   }
 }
 
-class MySensorFloatValueChangeEvent(private val message: Message) : FloatValueChangeEvent {
-  override fun newValue(): Float {
-    return MySensorPayloadConverter.parseFloat(message.payload)
-  }
+class MySensorFloatValueChangeEvent(
+  private val message: Message,
+) : FloatValueChangeEvent {
+  override fun newValue(): Float = MySensorPayloadConverter.parseFloat(message.payload)
 }
 
-class MySensorMessageToBinaryValueListener(private val binaryListener: BinaryStateListener, private val type: Type) : MySensorsSerialListener {
+class MySensorMessageToBinaryValueListener(
+  private val binaryListener: BinaryStateListener,
+  private val type: Type,
+) : MySensorsSerialListener {
   override fun onMessageReceived(message: Message) {
     if (message.type == type) {
       binaryListener.handle(MySensorBinaryValueChangeEvent(message))
@@ -37,8 +43,8 @@ class MySensorMessageToBinaryValueListener(private val binaryListener: BinarySta
   }
 }
 
-class MySensorBinaryValueChangeEvent(private val message: Message) : BinaryStateChangeEvent {
-  override fun newState(): BinaryState {
-    return MySensorPayloadConverter.parseBinary(message.payload)
-  }
+class MySensorBinaryValueChangeEvent(
+  private val message: Message,
+) : BinaryStateChangeEvent {
+  override fun newState(): BinaryState = MySensorPayloadConverter.parseBinary(message.payload)
 }

@@ -25,19 +25,18 @@ class BuzzerDevice(
   state: BinaryOutput,
   private val closedState: BinaryState,
   config: Map<String, String> = emptyMap(),
-) :
-  DigitalOutputDevice(
-      id,
-      name,
-      DeviceType.BUZZER,
-      state,
-      setOf(
-        DeviceProperty(STATE, ENUM, "ON,OFF", settable = true, retained = true),
-        DeviceProperty(MODE, ENUM, "$MODE_CONTINUOUS,$MODE_INTERVAL", settable = true, retained = true),
-        DeviceProperty(TIMER, INTEGER, "0:3600", settable = true, unit = SECOND),
-      ),
-      config,
-    ) {
+) : DigitalOutputDevice(
+    id,
+    name,
+    DeviceType.BUZZER,
+    state,
+    setOf(
+      DeviceProperty(STATE, ENUM, "ON,OFF", settable = true, retained = true),
+      DeviceProperty(MODE, ENUM, "$MODE_CONTINUOUS,$MODE_INTERVAL", settable = true, retained = true),
+      DeviceProperty(TIMER, INTEGER, "0:3600", settable = true, unit = SECOND),
+    ),
+    config,
+  ) {
   private var timer = Timer("Buzzer_$id", false)
   private var intervalTimerTask: TimerTask? = null
   private var stopTimerTask: TimerTask? = null
@@ -70,6 +69,7 @@ class BuzzerDevice(
           stopBeep()
         }
       }
+
       MODE.toString() -> {
         val newMode = BuzzerMode.fromValue(newValue)
         if (newMode == null) {
@@ -83,6 +83,7 @@ class BuzzerDevice(
           startBeep(remainingMillis)
         }
       }
+
       TIMER.toString() -> {
         val duration = newValue.toLongOrNull()
         if (duration == null || duration < 0) {
@@ -96,7 +97,10 @@ class BuzzerDevice(
           notify(TIMER, duration)
         }
       }
-      else -> LOGGER.warn { "Trying to change unsupported property '$id.$propertyId'" }
+
+      else -> {
+        LOGGER.warn { "Trying to change unsupported property '$id.$propertyId'" }
+      }
     }
   }
 
@@ -163,15 +167,15 @@ class BuzzerDevice(
     notify(STATE, newState)
   }
 
-  enum class BuzzerMode(val value: String) {
+  enum class BuzzerMode(
+    val value: String,
+  ) {
     CONTINUOUS(MODE_CONTINUOUS),
     INTERVAL(MODE_INTERVAL),
     ;
 
     companion object {
-      fun fromValue(value: String): BuzzerMode? {
-        return entries.find { it.value.equals(value, true) }
-      }
+      fun fromValue(value: String): BuzzerMode? = entries.find { it.value.equals(value, true) }
     }
   }
 
