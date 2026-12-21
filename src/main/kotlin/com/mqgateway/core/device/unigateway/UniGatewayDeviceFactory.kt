@@ -10,20 +10,17 @@ import java.time.Duration
 class UniGatewayDeviceFactory(
   private val systemInfoProvider: SystemInfoProvider,
 ) : DeviceFactory<UniGatewayDevice> {
-  override fun deviceType(): DeviceType {
-    return DeviceType.UNIGATEWAY
-  }
+  override fun deviceType(): DeviceType = DeviceType.UNIGATEWAY
 
   override fun create(
     deviceConfiguration: DeviceConfiguration,
     devices: Set<Device>,
-  ): UniGatewayDevice {
-    return UniGatewayDevice(
+  ): UniGatewayDevice =
+    UniGatewayDevice(
       deviceConfiguration.id,
       deviceConfiguration.name,
       Duration.ofSeconds(30),
       systemInfoProvider,
       deviceConfiguration.config,
     )
-  }
 }

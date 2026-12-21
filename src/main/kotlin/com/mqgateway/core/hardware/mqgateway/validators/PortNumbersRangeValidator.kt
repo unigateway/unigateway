@@ -9,23 +9,29 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 
 private val LOGGER = KotlinLogging.logger {}
 
-class PortNumbersRangeValidator(private val platformConfiguration: MqGatewayPlatformConfiguration) : GatewayValidator {
+class PortNumbersRangeValidator(
+  private val platformConfiguration: MqGatewayPlatformConfiguration,
+) : GatewayValidator {
   override fun validate(gatewayConfiguration: GatewayConfiguration): List<ValidationFailureReason> {
     LOGGER.debug { "Validating that connectors port numbers are in range" }
 
     val expanderEnabled = platformConfiguration.expander.enabled
     val maxPortNumber = maxPortNumber(expanderEnabled)
-    return gatewayConfiguration.devices.flatMap { device ->
-      device.connectors.filter { (_, connector) -> connector is MqGatewayConnector }
-        .map { (connectorName, connector) ->
-          val mqGatewayConnector = connector as MqGatewayConnector
-          Pair(Pair(device.id, connectorName), mqGatewayConnector.portNumber)
-        }
-    }.toMap().filter { it.value > maxPortNumber || it.value < 1 }.map {
-      val (deviceId, connectorName) = it.key
-      val portNumber = it.value
-      PortNumberOutOfRange(deviceId, connectorName, portNumber, expanderEnabled)
-    }
+    return gatewayConfiguration.devices
+      .flatMap { device ->
+        device.connectors
+          .filter { (_, connector) -> connector is MqGatewayConnector }
+          .map { (connectorName, connector) ->
+            val mqGatewayConnector = connector as MqGatewayConnector
+            Pair(Pair(device.id, connectorName), mqGatewayConnector.portNumber)
+          }
+      }.toMap()
+      .filter { it.value > maxPortNumber || it.value < 1 }
+      .map {
+        val (deviceId, connectorName) = it.key
+        val portNumber = it.value
+        PortNumberOutOfRange(deviceId, connectorName, portNumber, expanderEnabled)
+      }
   }
 
   data class PortNumberOutOfRange(

@@ -16,8 +16,12 @@ class HiveMqttClientFactory(
     disconnectedListener: () -> Unit,
   ): MqttClient {
     var hiveClientBuilder =
-      Mqtt3Client.builder()
-        .automaticReconnect().initialDelay(100, TimeUnit.MILLISECONDS).maxDelay(1, TimeUnit.SECONDS).applyAutomaticReconnect()
+      Mqtt3Client
+        .builder()
+        .automaticReconnect()
+        .initialDelay(100, TimeUnit.MILLISECONDS)
+        .maxDelay(1, TimeUnit.SECONDS)
+        .applyAutomaticReconnect()
         .identifier(clientId)
         .addDisconnectedListener { disconnectedListener() }
         .addConnectedListener { connectedListener() }
@@ -26,7 +30,8 @@ class HiveMqttClientFactory(
 
     if (username != null && password != null) {
       hiveClientBuilder =
-        hiveClientBuilder.simpleAuth()
+        hiveClientBuilder
+          .simpleAuth()
           .username(username)
           .password(password.toByteArray(Charsets.UTF_8))
           .applySimpleAuth()

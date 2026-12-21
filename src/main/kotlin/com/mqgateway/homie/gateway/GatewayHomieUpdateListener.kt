@@ -6,7 +6,9 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 
 private val LOGGER = KotlinLogging.logger {}
 
-class GatewayHomieUpdateListener(private val homieDevice: HomieDevice) : UpdateListener {
+class GatewayHomieUpdateListener(
+  private val homieDevice: HomieDevice,
+) : UpdateListener {
   override fun valueUpdated(
     deviceId: String,
     propertyId: String,
@@ -19,5 +21,7 @@ class GatewayHomieUpdateListener(private val homieDevice: HomieDevice) : UpdateL
   }
 }
 
-class UnknownHomiePropertyException(deviceId: String, propertyId: String) :
-  Exception("deviceId($deviceId), propertyId($propertyId)")
+class UnknownHomiePropertyException(
+  deviceId: String,
+  propertyId: String,
+) : Exception("deviceId($deviceId), propertyId($propertyId)")

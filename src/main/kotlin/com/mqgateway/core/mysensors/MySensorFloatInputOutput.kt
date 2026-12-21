@@ -6,7 +6,10 @@ import com.mqgateway.core.io.FloatValueChangeEvent
 import com.mqgateway.core.io.FloatValueListener
 import com.mqgateway.core.io.provider.MySensorsConnector
 
-class MySensorFloatInput(private val serialConnection: MySensorsSerialConnection, private val connector: MySensorsConnector) : FloatInput {
+class MySensorFloatInput(
+  private val serialConnection: MySensorsSerialConnection,
+  private val connector: MySensorsConnector,
+) : FloatInput {
   private val valueListener = LastFloatValueListener()
 
   init {
@@ -17,12 +20,13 @@ class MySensorFloatInput(private val serialConnection: MySensorsSerialConnection
     serialConnection.registerDeviceListener(connector.nodeId, connector.sensorId, MySensorMessageToFloatValueListener(listener, connector.type))
   }
 
-  override fun getValue(): Float {
-    return valueListener.value
-  }
+  override fun getValue(): Float = valueListener.value
 }
 
-class MySensorFloatOutput(private val serialConnection: MySensorsSerialConnection, private val connector: MySensorsConnector) : FloatOutput {
+class MySensorFloatOutput(
+  private val serialConnection: MySensorsSerialConnection,
+  private val connector: MySensorsConnector,
+) : FloatOutput {
   override fun setValue(newValue: Float) {
     serialConnection.publishMessage(
       Message(connector.nodeId, connector.sensorId, Command.SET, false, connector.type, MySensorPayloadConverter.serializeFloat(newValue)),

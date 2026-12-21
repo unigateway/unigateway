@@ -5,7 +5,9 @@ import com.mqgateway.core.gatewayconfig.validation.GatewayValidator
 import com.mqgateway.core.hardware.mqgateway.mcp.MqGatewayMcpExpanders
 import kotlin.reflect.KClass
 
-class MqGatewayHardwareFactory(platformConfiguration: Map<String, *>) : HardwareInterfaceFactory<MqGatewayConnector> {
+class MqGatewayHardwareFactory(
+  platformConfiguration: Map<String, *>,
+) : HardwareInterfaceFactory<MqGatewayConnector> {
   private val platformConfiguration = MqGatewayPlatformConfigurationFactory().create(platformConfiguration)
 
   override fun hardwareInputOutputProvider(): MqGatewayInputOutputProvider {
@@ -14,15 +16,9 @@ class MqGatewayHardwareFactory(platformConfiguration: Map<String, *>) : Hardware
     return MqGatewayInputOutputProvider(mcpExpanders, platformConfiguration)
   }
 
-  override fun hardwareConnectorFactory(): MqGatewayConnectorFactory {
-    return MqGatewayConnectorFactory()
-  }
+  override fun hardwareConnectorFactory(): MqGatewayConnectorFactory = MqGatewayConnectorFactory()
 
-  override fun connectorClass(): KClass<MqGatewayConnector> {
-    return MqGatewayConnector::class
-  }
+  override fun connectorClass(): KClass<MqGatewayConnector> = MqGatewayConnector::class
 
-  override fun configurationValidator(): GatewayValidator {
-    return MqGatewayGatewayValidator(platformConfiguration)
-  }
+  override fun configurationValidator(): GatewayValidator = MqGatewayGatewayValidator(platformConfiguration)
 }

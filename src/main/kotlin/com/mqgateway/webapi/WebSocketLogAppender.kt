@@ -9,8 +9,10 @@ import io.micronaut.context.event.StartupEvent
 import jakarta.annotation.PreDestroy
 import org.slf4j.LoggerFactory
 
-class WebSocketLogAppender(private val logsWebSocketPublisher: LogsWebSocketPublisher) :
-  AppenderBase<ILoggingEvent>(), ApplicationEventListener<StartupEvent> {
+class WebSocketLogAppender(
+  private val logsWebSocketPublisher: LogsWebSocketPublisher,
+) : AppenderBase<ILoggingEvent>(),
+  ApplicationEventListener<StartupEvent> {
   override fun append(eventObject: ILoggingEvent) {
     logsWebSocketPublisher.onLogEvent(eventObject)
   }

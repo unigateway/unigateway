@@ -5,7 +5,9 @@ import io.micronaut.websocket.WebSocketBroadcaster
 import io.micronaut.websocket.WebSocketSession
 import java.util.LinkedList
 
-class LogsWebSocketPublisher(private val broadcaster: WebSocketBroadcaster) {
+class LogsWebSocketPublisher(
+  private val broadcaster: WebSocketBroadcaster,
+) {
   private val lastLogs: LinkedList<GatewayLogsServerWebSocket.Log> = LinkedList()
 
   fun sendLastLogs(session: WebSocketSession) {

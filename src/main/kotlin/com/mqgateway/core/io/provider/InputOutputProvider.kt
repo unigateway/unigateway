@@ -15,34 +15,30 @@ class InputOutputProvider<T : HardwareConnector>(
   private val mySensorsInputOutputProvider: MySensorsInputOutputProvider,
 ) {
   @Suppress("UNCHECKED_CAST")
-  fun getBinaryInput(connector: Connector): BinaryInput {
-    return when (connector) {
+  fun getBinaryInput(connector: Connector): BinaryInput =
+    when (connector) {
       is MySensorsConnector -> mySensorsInputOutputProvider.getBinaryInput(connector)
       is HardwareConnector -> hardwareInputOutputProvider.getBinaryInput(connector as T)
     }
-  }
 
   @Suppress("UNCHECKED_CAST")
-  fun getBinaryOutput(connector: Connector): BinaryOutput {
-    return when (connector) {
+  fun getBinaryOutput(connector: Connector): BinaryOutput =
+    when (connector) {
       is MySensorsConnector -> mySensorsInputOutputProvider.getBinaryOutput(connector)
       is HardwareConnector -> hardwareInputOutputProvider.getBinaryOutput(connector as T)
     }
-  }
 
   @Suppress("UNCHECKED_CAST")
-  fun getFloatInput(connector: Connector): FloatInput {
-    return when (connector) {
+  fun getFloatInput(connector: Connector): FloatInput =
+    when (connector) {
       is MySensorsConnector -> mySensorsInputOutputProvider.getFloatInput(connector)
       is HardwareConnector -> hardwareInputOutputProvider.getFloatInput(connector as T)
     }
-  }
 
   @Suppress("UNCHECKED_CAST")
-  fun getFloatOutput(connector: Connector): FloatOutput {
-    return when (connector) {
+  fun getFloatOutput(connector: Connector): FloatOutput =
+    when (connector) {
       is MySensorsConnector -> mySensorsInputOutputProvider.getFloatOutput(connector)
       is HardwareConnector -> hardwareInputOutputProvider.getFloatOutput(connector as T)
     }
-  }
 }

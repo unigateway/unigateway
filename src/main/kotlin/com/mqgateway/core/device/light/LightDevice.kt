@@ -94,5 +94,7 @@ class LightDevice(
     OFF,
   }
 
-  class UnknownLightStateException(unknownState: String) : RuntimeException("Trying to change light state to unknown value '$unknownState'")
+  class UnknownLightStateException(
+    unknownState: String,
+  ) : RuntimeException("Trying to change light state to unknown value '$unknownState'")
 }

@@ -12,7 +12,10 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
 @Singleton
-class MonitoringUpdateListener(private val meterRegistry: MeterRegistry, private val gatewayConfiguration: GatewayConfiguration) : UpdateListener {
+class MonitoringUpdateListener(
+  private val meterRegistry: MeterRegistry,
+  private val gatewayConfiguration: GatewayConfiguration,
+) : UpdateListener {
   private var uptimeInSeconds: AtomicInteger = AtomicInteger()
   private var freeMemory: Float? = null
   private var cpuTemperature: Float? = null
@@ -34,10 +37,12 @@ class MonitoringUpdateListener(private val meterRegistry: MeterRegistry, private
           cpuTemperature = newValue.toFloat()
           meterRegistry.gauge("unigateway.cpu.temp", cpuTemperature!!)
         }
+
         MEMORY.toString().lowercase() -> {
           freeMemory = newValue.toFloat()
           meterRegistry.gauge("unigateway.memory.free", freeMemory!!)
         }
+
         UPTIME.toString().lowercase() -> {
           uptimeInSeconds.set(newValue.toInt())
         }

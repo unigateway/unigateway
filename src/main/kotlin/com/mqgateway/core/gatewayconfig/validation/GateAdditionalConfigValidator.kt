@@ -19,24 +19,22 @@ class GateAdditionalConfigValidator : GatewayValidator {
     internalDevicesNamesToCheck: List<String>,
     expectedType: DeviceType,
     gatewayConfiguration: GatewayConfiguration,
-  ): List<UnexpectedGateInternalDevice> {
-    return gateDevice.internalDevices
+  ): List<UnexpectedGateInternalDevice> =
+    gateDevice.internalDevices
       .filter { internalDeviceEntry ->
         val (key, internalDevice) = internalDeviceEntry
         key in internalDevicesNamesToCheck && gatewayConfiguration.deviceById(internalDevice.referenceId)?.type != expectedType
       }.map { internalDevice ->
         UnexpectedGateInternalDevice(gateDevice, internalDevice.key, expectedType)
       }
-  }
 
   class UnexpectedGateInternalDevice(
     val device: DeviceConfiguration,
     private val internalDeviceName: String,
     private val expectedInternalDeviceType: DeviceType,
   ) : ValidationFailureReason() {
-    override fun getDescription(): String {
-      return "Incorrect internal device for gate: '${device.name}'. Internal device '$internalDeviceName' should be $expectedInternalDeviceType."
-    }
+    override fun getDescription(): String =
+      "Incorrect internal device for gate: '${device.name}'. Internal device '$internalDeviceName' should be $expectedInternalDeviceType."
   }
 
   companion object {

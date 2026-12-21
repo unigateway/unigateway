@@ -10,7 +10,9 @@ data class MqGatewayConnector(
   val debounceMs: Long?,
 ) : HardwareConnector
 
-enum class WireColor(val number: Int) {
+enum class WireColor(
+  val number: Int,
+) {
   ORANGE_WHITE(1),
   ORANGE(2),
   GREEN_WHITE(3),

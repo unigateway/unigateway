@@ -14,7 +14,5 @@ interface HardwareInterfaceFactory<T : HardwareConnector> {
 
   fun connectorClass(): KClass<T>
 
-  fun configurationValidator(): GatewayValidator {
-    return EmptyGatewayValidator()
-  }
+  fun configurationValidator(): GatewayValidator = EmptyGatewayValidator()
 }

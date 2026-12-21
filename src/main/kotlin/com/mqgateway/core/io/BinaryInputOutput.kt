@@ -26,9 +26,7 @@ enum class BinaryState {
   /**
    * @return inverted state, i.e. HIGH to LOW, LOW to HIGH
    */
-  fun invert(): BinaryState {
-    return if (this == HIGH) LOW else HIGH
-  }
+  fun invert(): BinaryState = if (this == HIGH) LOW else HIGH
 }
 
 /**

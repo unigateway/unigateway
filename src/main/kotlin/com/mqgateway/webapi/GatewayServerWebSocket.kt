@@ -16,7 +16,10 @@ import org.reactivestreams.Publisher
 private val LOGGER = KotlinLogging.logger {}
 
 @ServerWebSocket("/devices/{clientId}")
-class GatewayServerWebSocket(private val gatewayDeviceRegistry: DeviceRegistry, private val devicesStateHandler: GatewayDevicesStateHandler) {
+class GatewayServerWebSocket(
+  private val gatewayDeviceRegistry: DeviceRegistry,
+  private val devicesStateHandler: GatewayDevicesStateHandler,
+) {
   @OnOpen
   fun onOpen(
     clientId: String,
@@ -59,16 +62,27 @@ class GatewayServerWebSocket(private val gatewayDeviceRegistry: DeviceRegistry, 
   @Introspected
   data class DeviceChangeMessage
     @JsonCreator
-    constructor(val deviceId: String, val propertyId: String, val newValue: String)
+    constructor(
+      val deviceId: String,
+      val propertyId: String,
+      val newValue: String,
+    )
 
-  class DeviceNotFoundError(deviceId: String) : MessageWrapper<String>(MessageType.REJECT, "Device with id '$deviceId' not found")
+  class DeviceNotFoundError(
+    deviceId: String,
+  ) : MessageWrapper<String>(MessageType.REJECT, "Device with id '$deviceId' not found")
 
   class OkResponseMessage : MessageWrapper<String>(MessageType.ACKNOWLEDGE, "OK")
 
-  class GeneralError(message: String) : MessageWrapper<String>(MessageType.ERROR, message)
+  class GeneralError(
+    message: String,
+  ) : MessageWrapper<String>(MessageType.ERROR, message)
 
   @Serdeable
-  open class MessageWrapper<T>(val type: MessageType, val message: T) {
+  open class MessageWrapper<T>(
+    val type: MessageType,
+    val message: T,
+  ) {
     override fun equals(other: Any?): Boolean {
       if (this === other) return true
       if (javaClass != other?.javaClass) return false

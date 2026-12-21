@@ -31,24 +31,21 @@ class HardwareComponentsFactory {
   }
 
   @Singleton
-  fun hardwareInputOutputProvider(hardwareInterfaceFactory: HardwareInterfaceFactory<*>): HardwareInputOutputProvider<*> {
-    return hardwareInterfaceFactory.hardwareInputOutputProvider()
-  }
+  fun hardwareInputOutputProvider(hardwareInterfaceFactory: HardwareInterfaceFactory<*>): HardwareInputOutputProvider<*> =
+    hardwareInterfaceFactory.hardwareInputOutputProvider()
 
   @Singleton
-  fun hardwareConnectorFactory(hardwareInterfaceFactory: HardwareInterfaceFactory<*>): HardwareConnectorFactory<*> {
-    return hardwareInterfaceFactory.hardwareConnectorFactory()
-  }
+  fun hardwareConnectorFactory(hardwareInterfaceFactory: HardwareInterfaceFactory<*>): HardwareConnectorFactory<*> =
+    hardwareInterfaceFactory.hardwareConnectorFactory()
 
   @ExperimentalSerializationApi
   @InternalSerializationApi
   @Singleton
-  fun <T : HardwareConnector> serializersModule(hardwareInterfaceFactory: HardwareInterfaceFactory<T>): SerializersModule {
-    return SerializersModule {
+  fun <T : HardwareConnector> serializersModule(hardwareInterfaceFactory: HardwareInterfaceFactory<T>): SerializersModule =
+    SerializersModule {
       polymorphic(Connector::class) {
         subclass(MySensorsConnector::class)
         subclass(hardwareInterfaceFactory.connectorClass(), hardwareInterfaceFactory.connectorClass().serializer())
       }
     }
-  }
 }

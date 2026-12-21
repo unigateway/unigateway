@@ -11,9 +11,7 @@ import com.mqgateway.core.io.provider.InputOutputProvider
 class BuzzerDeviceFactory(
   private val ioProvider: InputOutputProvider<*>,
 ) : DeviceFactory<BuzzerDevice> {
-  override fun deviceType(): DeviceType {
-    return DeviceType.BUZZER
-  }
+  override fun deviceType(): DeviceType = DeviceType.BUZZER
 
   override fun create(
     deviceConfiguration: DeviceConfiguration,

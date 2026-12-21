@@ -11,7 +11,9 @@ data class Message(
   val payload: String,
 )
 
-enum class Command(val id: Byte) {
+enum class Command(
+  val id: Byte,
+) {
   PRESENTATION(0),
   SET(1),
   REQ(2),
@@ -20,9 +22,7 @@ enum class Command(val id: Byte) {
   ;
 
   companion object {
-    fun byId(id: Byte): Command? {
-      return values().find { it.id == id }
-    }
+    fun byId(id: Byte): Command? = values().find { it.id == id }
   }
 }
 
@@ -31,7 +31,9 @@ sealed interface Type {
 }
 
 @Serializable
-enum class PresentationType(private val id: Byte) : Type {
+enum class PresentationType(
+  private val id: Byte,
+) : Type {
   S_DOOR(0),
   S_MOTION(1),
   S_SMOKE(2),
@@ -77,14 +79,14 @@ enum class PresentationType(private val id: Byte) : Type {
   override fun getId() = id
 
   companion object {
-    fun byId(id: Byte): PresentationType? {
-      return values().find { it.id == id }
-    }
+    fun byId(id: Byte): PresentationType? = values().find { it.id == id }
   }
 }
 
 @Serializable
-enum class SetReqType(private val id: Byte) : Type {
+enum class SetReqType(
+  private val id: Byte,
+) : Type {
   V_TEMP(0),
   V_HUM(1),
   V_STATUS(2),
@@ -147,14 +149,14 @@ enum class SetReqType(private val id: Byte) : Type {
   override fun getId() = id
 
   companion object {
-    fun byId(id: Byte): SetReqType? {
-      return values().find { it.id == id }
-    }
+    fun byId(id: Byte): SetReqType? = values().find { it.id == id }
   }
 }
 
 @Serializable
-enum class InternalType(private val id: Byte) : Type {
+enum class InternalType(
+  private val id: Byte,
+) : Type {
   I_BATTERY_LEVEL(0),
   I_TIME(1),
   I_VERSION(2),
@@ -194,9 +196,7 @@ enum class InternalType(private val id: Byte) : Type {
   override fun getId() = id
 
   companion object {
-    fun byId(id: Byte): InternalType? {
-      return values().find { it.id == id }
-    }
+    fun byId(id: Byte): InternalType? = values().find { it.id == id }
   }
 }
 
@@ -205,7 +205,5 @@ enum class StreamType : Type {
   STREAM,
   ;
 
-  override fun getId(): Byte {
-    return 0
-  }
+  override fun getId(): Byte = 0
 }

@@ -10,9 +10,7 @@ import com.mqgateway.core.io.provider.InputOutputProvider
 class EmulatedSwitchButtonDeviceFactory(
   private val ioProvider: InputOutputProvider<*>,
 ) : DeviceFactory<EmulatedSwitchButtonDevice> {
-  override fun deviceType(): DeviceType {
-    return DeviceType.EMULATED_SWITCH
-  }
+  override fun deviceType(): DeviceType = DeviceType.EMULATED_SWITCH
 
   override fun create(
     deviceConfiguration: DeviceConfiguration,

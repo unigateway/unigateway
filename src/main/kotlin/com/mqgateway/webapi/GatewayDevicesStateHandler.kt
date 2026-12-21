@@ -19,7 +19,13 @@ class GatewayDevicesStateHandler : UpdateListener {
 }
 
 @Serdeable
-data class DeviceState(val deviceId: String, val properties: List<DevicePropertyState>)
+data class DeviceState(
+  val deviceId: String,
+  val properties: List<DevicePropertyState>,
+)
 
 @Serdeable
-data class DevicePropertyState(val propertyId: String, var value: String)
+data class DevicePropertyState(
+  val propertyId: String,
+  var value: String,
+)

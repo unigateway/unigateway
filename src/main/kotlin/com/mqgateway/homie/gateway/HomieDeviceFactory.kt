@@ -47,7 +47,11 @@ class HomieDeviceFactory(
       HOMIE_IMPLEMENTATION,
       FIRMWARE_NAME,
       firmwareVersion,
-      networkInterface?.inetAddresses?.asSequence()?.map { it.hostAddress }?.joinToString(),
+      networkInterface
+        ?.inetAddresses
+        ?.asSequence()
+        ?.map { it.hostAddress }
+        ?.joinToString(),
       getMacAddress(networkInterface),
     )
   }
@@ -79,28 +83,30 @@ class HomieDeviceFactory(
   private fun getHomiePropertiesFor(
     gatewayId: String,
     device: Device,
-  ): Map<String, HomieProperty> {
-    return device.properties.map { property ->
-      property.toString() to
-        HomieProperty(
-          gatewayId,
-          device.id,
-          property.toString(),
-          property.toString(),
-          homieDataType(property.dataType),
-          property.format,
-          property.settable,
-          property.retained,
-          homieDataUnit(property.unit),
-        )
-    }.toMap()
-  }
+  ): Map<String, HomieProperty> =
+    device.properties
+      .map { property ->
+        property.toString() to
+          HomieProperty(
+            gatewayId,
+            device.id,
+            property.toString(),
+            property.toString(),
+            homieDataType(property.dataType),
+            property.format,
+            property.settable,
+            property.retained,
+            homieDataUnit(property.unit),
+          )
+      }.toMap()
 
-  private fun homieDataType(dataType: DataType): HomieProperty.DataType {
-    return HomieProperty.DataType.values().find { it.toString() == dataType.toString() } ?: HomieProperty.DataType.STRING
-  }
+  private fun homieDataType(dataType: DataType): HomieProperty.DataType =
+    HomieProperty.DataType.values().find {
+      it.toString() == dataType.toString()
+    } ?: HomieProperty.DataType.STRING
 
-  private fun homieDataUnit(unit: DataUnit): HomieProperty.Unit {
-    return HomieProperty.Unit.values().find { it.toString() == unit.toString() } ?: HomieProperty.Unit.NONE
-  }
+  private fun homieDataUnit(unit: DataUnit): HomieProperty.Unit =
+    HomieProperty.Unit.values().find {
+      it.toString() == unit.toString()
+    } ?: HomieProperty.Unit.NONE
 }

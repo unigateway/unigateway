@@ -23,7 +23,9 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 
 private val LOGGER = KotlinLogging.logger {}
 
-class HomeAssistantConverter(private val gatewayFirmwareVersion: String) {
+class HomeAssistantConverter(
+  private val gatewayFirmwareVersion: String,
+) {
   fun convert(deviceRegistry: DeviceRegistry): List<HomeAssistantComponent> {
     LOGGER.info { "Converting Gateway configuration to HomeAssistant auto-discovery config" }
     val devices = deviceRegistry.devices.filter { it.type != DeviceType.UNIGATEWAY }
@@ -82,6 +84,7 @@ class HomeAssistantConverter(private val gatewayFirmwareVersion: String) {
             )
           }
         }
+
         DeviceType.BUZZER -> {
           val stateTopic = homieStateTopic(unigatewayId, device.id, DevicePropertyType.STATE)
           val stateCommandTopic = homieCommandTopic(unigatewayId, device.id, DevicePropertyType.STATE)
@@ -106,6 +109,7 @@ class HomeAssistantConverter(private val gatewayFirmwareVersion: String) {
             ),
           )
         }
+
         DeviceType.SWITCH_BUTTON -> {
           val homieStateTopic = homieStateTopic(unigatewayId, device.id, DevicePropertyType.STATE)
           when {
@@ -141,6 +145,7 @@ class HomeAssistantConverter(private val gatewayFirmwareVersion: String) {
                 ),
               )
             }
+
             device.config[DEVICE_CONFIG_HA_COMPONENT].equals(HomeAssistantComponentType.SENSOR.value, true) -> {
               listOf(
                 HomeAssistantSensor(
@@ -150,6 +155,7 @@ class HomeAssistantConverter(private val gatewayFirmwareVersion: String) {
                 ),
               )
             }
+
             else -> {
               listOf(
                 HomeAssistantBinarySensor(
@@ -163,6 +169,7 @@ class HomeAssistantConverter(private val gatewayFirmwareVersion: String) {
             }
           }
         }
+
         DeviceType.REED_SWITCH -> {
           listOf(
             HomeAssistantBinarySensor(
@@ -176,6 +183,7 @@ class HomeAssistantConverter(private val gatewayFirmwareVersion: String) {
             ),
           )
         }
+
         DeviceType.MOTION_DETECTOR -> {
           listOf(
             HomeAssistantBinarySensor(
@@ -187,6 +195,7 @@ class HomeAssistantConverter(private val gatewayFirmwareVersion: String) {
             ),
           )
         }
+
         DeviceType.EMULATED_SWITCH -> {
           val stateTopic = homieStateTopic(unigatewayId, device.id, DevicePropertyType.STATE)
           val commandTopic = homieCommandTopic(unigatewayId, device.id, DevicePropertyType.STATE)
@@ -202,7 +211,8 @@ class HomeAssistantConverter(private val gatewayFirmwareVersion: String) {
             ),
           )
         }
-        DeviceType.SHUTTER ->
+
+        DeviceType.SHUTTER -> {
           listOf(
             HomeAssistantCover(
               basicProperties = basicProperties,
@@ -224,8 +234,13 @@ class HomeAssistantConverter(private val gatewayFirmwareVersion: String) {
               retain = false,
             ),
           )
-        DeviceType.TIMER_SWITCH -> listOf()
-        DeviceType.GATE ->
+        }
+
+        DeviceType.TIMER_SWITCH -> {
+          listOf()
+        }
+
+        DeviceType.GATE -> {
           listOf(
             HomeAssistantCover(
               basicProperties = basicProperties,
@@ -252,7 +267,9 @@ class HomeAssistantConverter(private val gatewayFirmwareVersion: String) {
               retain = false,
             ),
           )
-        DeviceType.TEMPERATURE ->
+        }
+
+        DeviceType.TEMPERATURE -> {
           listOf(
             HomeAssistantSensor(
               basicProperties = basicProperties,
@@ -264,7 +281,9 @@ class HomeAssistantConverter(private val gatewayFirmwareVersion: String) {
               unitOfMeasurement = device.getProperty(DevicePropertyType.TEMPERATURE).unit.value,
             ),
           )
-        DeviceType.HUMIDITY ->
+        }
+
+        DeviceType.HUMIDITY -> {
           listOf(
             HomeAssistantSensor(
               basicProperties = basicProperties,
@@ -276,12 +295,17 @@ class HomeAssistantConverter(private val gatewayFirmwareVersion: String) {
               unitOfMeasurement = device.getProperty(DevicePropertyType.HUMIDITY).unit.value,
             ),
           )
+        }
+
         DeviceType.LIGHT -> {
           val stateTopic = homieStateTopic(unigatewayId, device.id, DevicePropertyType.STATE)
           val commandTopic = homieCommandTopic(unigatewayId, device.id, DevicePropertyType.STATE)
           listOf(HomeAssistantLight(basicProperties, stateTopic, commandTopic, true, RelayDevice.STATE_ON, RelayDevice.STATE_OFF))
         }
-        DeviceType.UNIGATEWAY -> throw IllegalArgumentException("MqGateway should not be configured as a device")
+
+        DeviceType.UNIGATEWAY -> {
+          throw IllegalArgumentException("MqGateway should not be configured as a device")
+        }
       }
 
     LOGGER.debug { "Device ${device.id} (${device.type}) converted to HA components types: ${components.map { it.componentType }}" }
@@ -347,17 +371,13 @@ class HomeAssistantConverter(private val gatewayFirmwareVersion: String) {
     unigatewayId: String,
     deviceId: String,
     propertyType: DevicePropertyType,
-  ): String {
-    return "$HOMIE_PREFIX/$unigatewayId/$deviceId/$propertyType"
-  }
+  ): String = "$HOMIE_PREFIX/$unigatewayId/$deviceId/$propertyType"
 
   private fun homieCommandTopic(
     unigatewayId: String,
     deviceId: String,
     propertyType: DevicePropertyType,
-  ): String {
-    return homieStateTopic(unigatewayId, deviceId, propertyType) + "/set"
-  }
+  ): String = homieStateTopic(unigatewayId, deviceId, propertyType) + "/set"
 
   companion object {
     const val DEVICE_CONFIG_HA_COMPONENT: String = "haComponent"

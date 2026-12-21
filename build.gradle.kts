@@ -75,6 +75,10 @@ dependencies {
   testImplementation("io.micronaut:micronaut-http-client")
 }
 
+ktlint {
+  version = "1.8.0"
+}
+
 application {
   mainClass = "com.mqgateway.ApplicationKt"
 }
@@ -132,9 +136,20 @@ tasks.processResources {
 node {
   download = true
   version = "22.16.0"
-  workDir = project.layout.buildDirectory.dir("nodejs").get().asFile
-  npmWorkDir = project.layout.buildDirectory.dir("npm").get().asFile
-  nodeProjectDir = project.layout.projectDirectory.dir("ui").asFile
+  workDir =
+    project.layout.buildDirectory
+      .dir("nodejs")
+      .get()
+      .asFile
+  npmWorkDir =
+    project.layout.buildDirectory
+      .dir("npm")
+      .get()
+      .asFile
+  nodeProjectDir =
+    project.layout.projectDirectory
+      .dir("ui")
+      .asFile
   npmInstallCommand = "ci"
 }
 
@@ -146,8 +161,18 @@ tasks.register<NpmTask>("npmBuild") {
 
 tasks.register<Copy>("copyWebApp") {
   dependsOn("npmBuild")
-  from(project.layout.projectDirectory.dir("ui").dir("dist"))
-  into(project.layout.buildDirectory.get().dir("resources").dir("main").dir("webapp"))
+  from(
+    project.layout.projectDirectory
+      .dir("ui")
+      .dir("dist"),
+  )
+  into(
+    project.layout.buildDirectory
+      .get()
+      .dir("resources")
+      .dir("main")
+      .dir("webapp"),
+  )
 }
 
 tasks.jar {

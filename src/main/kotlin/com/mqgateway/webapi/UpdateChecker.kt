@@ -22,7 +22,8 @@ open class UpdateChecker(
   @Cacheable(cacheNames = ["mq-gateway-latest-release"])
   open fun getLatestVersionInfo(): ReleaseInfo? {
     val request =
-      HttpRequest.GET<ReleaseInfo>(updatePath)
+      HttpRequest
+        .GET<ReleaseInfo>(updatePath)
         .header(HttpHeaders.USER_AGENT, "Micronaut HTTP Client")
         .header(HttpHeaders.ACCEPT, "application/vnd.github.v3+json, application/json")
     return try {
@@ -37,4 +38,8 @@ open class UpdateChecker(
 
 @Serdeable
 @Introspected
-data class ReleaseInfo(val name: String, val tag_name: String, val html_url: String)
+data class ReleaseInfo(
+  val name: String,
+  val tag_name: String,
+  val html_url: String,
+)

@@ -9,7 +9,9 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 
 private val LOGGER = KotlinLogging.logger {}
 
-class MqGatewayGatewayValidator(platformConfiguration: MqGatewayPlatformConfiguration) : GatewayValidator {
+class MqGatewayGatewayValidator(
+  platformConfiguration: MqGatewayPlatformConfiguration,
+) : GatewayValidator {
   private val validators: List<GatewayValidator> =
     listOf(
       UniqueWiresValidatorGatewayValidator(),

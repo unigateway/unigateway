@@ -20,14 +20,12 @@ class HomieFactory {
     HiveMqttClientFactory(mqttProperties.hostname, mqttProperties.port, mqttProperties.username, mqttProperties.password)
 
   @Singleton
-  fun homieListenersRegisteredEventHandler(homieDevice: HomieDevice): HomieListenersRegisteredEventListener {
-    return HomieListenersRegisteredEventListener(homieDevice)
-  }
+  fun homieListenersRegisteredEventHandler(homieDevice: HomieDevice): HomieListenersRegisteredEventListener =
+    HomieListenersRegisteredEventListener(homieDevice)
 
   @Singleton
-  fun homieApplicationShutdownEventHandler(homieDevice: HomieDevice): HomieApplicationShutdownEventListener {
-    return HomieApplicationShutdownEventListener(homieDevice)
-  }
+  fun homieApplicationShutdownEventHandler(homieDevice: HomieDevice): HomieApplicationShutdownEventListener =
+    HomieApplicationShutdownEventListener(homieDevice)
 
   @Singleton
   fun homieDevice(
@@ -53,12 +51,8 @@ class HomieFactory {
   fun homieReceiver(deviceRegistry: DeviceRegistry) = GatewayHomieReceiver(deviceRegistry)
 
   @Singleton
-  fun gatewayHomieUpdateListener(homieDevice: HomieDevice): GatewayHomieUpdateListener {
-    return GatewayHomieUpdateListener(homieDevice)
-  }
+  fun gatewayHomieUpdateListener(homieDevice: HomieDevice): GatewayHomieUpdateListener = GatewayHomieUpdateListener(homieDevice)
 
   @Singleton
-  fun mqttStatusIndicator(): MqttStatusIndicator {
-    return MqttStatusIndicator()
-  }
+  fun mqttStatusIndicator(): MqttStatusIndicator = MqttStatusIndicator()
 }

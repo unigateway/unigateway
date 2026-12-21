@@ -10,9 +10,7 @@ import com.mqgateway.core.io.provider.InputOutputProvider
 class ReedSwitchDeviceFactory(
   private val ioProvider: InputOutputProvider<*>,
 ) : DeviceFactory<ReedSwitchDevice> {
-  override fun deviceType(): DeviceType {
-    return DeviceType.REED_SWITCH
-  }
+  override fun deviceType(): DeviceType = DeviceType.REED_SWITCH
 
   override fun create(
     deviceConfiguration: DeviceConfiguration,

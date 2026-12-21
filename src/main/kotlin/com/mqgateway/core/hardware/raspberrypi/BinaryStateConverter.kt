@@ -3,11 +3,7 @@ package com.mqgateway.core.hardware.raspberrypi
 import com.mqgateway.core.io.BinaryState
 
 object BinaryStateConverter {
-  fun fromBoolean(value: Boolean): BinaryState {
-    return if (value) BinaryState.HIGH else BinaryState.LOW
-  }
+  fun fromBoolean(value: Boolean): BinaryState = if (value) BinaryState.HIGH else BinaryState.LOW
 
-  fun toBoolean(binaryState: BinaryState): Boolean {
-    return binaryState == BinaryState.HIGH
-  }
+  fun toBoolean(binaryState: BinaryState): Boolean = binaryState == BinaryState.HIGH
 }

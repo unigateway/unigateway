@@ -20,16 +20,13 @@ import jakarta.inject.Singleton
 )
 internal class HomeAssistantFactory {
   @Singleton
-  fun homeAssistantConverter(gatewayApplicationProperties: GatewayApplicationProperties): HomeAssistantConverter {
-    return HomeAssistantConverter(gatewayApplicationProperties.appVersion)
-  }
+  fun homeAssistantConverter(gatewayApplicationProperties: GatewayApplicationProperties): HomeAssistantConverter =
+    HomeAssistantConverter(gatewayApplicationProperties.appVersion)
 
   @Singleton
   fun homeAssistantPublisher(
     @Named("jsonObjectMapper") objectMapper: ObjectMapper,
-  ): HomeAssistantPublisher {
-    return HomeAssistantPublisher(objectMapper)
-  }
+  ): HomeAssistantPublisher = HomeAssistantPublisher(objectMapper)
 
   @Singleton
   fun homeAssistantConfigurer(
@@ -37,21 +34,18 @@ internal class HomeAssistantFactory {
     converter: HomeAssistantConverter,
     publisher: HomeAssistantPublisher,
     mqttClientFactory: MqttClientFactory,
-  ): HomeAssistantConfigurer {
-    return HomeAssistantConfigurer(properties, converter, publisher, mqttClientFactory)
-  }
+  ): HomeAssistantConfigurer = HomeAssistantConfigurer(properties, converter, publisher, mqttClientFactory)
 
   @Singleton
   fun homeAssistantMqttListener(
     homeAssistantConfigurer: HomeAssistantConfigurer,
     deviceRegistry: DeviceRegistry,
-  ): HomieDevice.MqttConnectionListener {
-    return object : HomieDevice.MqttConnectionListener {
+  ): HomieDevice.MqttConnectionListener =
+    object : HomieDevice.MqttConnectionListener {
       override fun onConnected() {
         homeAssistantConfigurer.sendHomeAssistantConfiguration(deviceRegistry)
       }
 
       override fun onDisconnect() {}
     }
-  }
 }

@@ -9,7 +9,9 @@ import io.micronaut.http.annotation.Produces
 import io.micronaut.http.annotation.Put
 
 @Controller("/configuration/gateway", consumes = [MediaType.APPLICATION_YAML])
-class GatewayConfigurationRestController(private val configurationService: GatewayConfigurationService) {
+class GatewayConfigurationRestController(
+  private val configurationService: GatewayConfigurationService,
+) {
   @Produces(MediaType.TEXT_PLAIN)
   @Get
   fun currentConfiguration() = configurationService.readConfigurationFromFile()

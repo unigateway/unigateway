@@ -8,13 +8,12 @@ data class MqGatewayPlatformConfiguration(
   data class ExpanderConfiguration(
     val enabled: Boolean = false,
   ) {
-    fun getMcp23017DefaultPorts(): List<Int> {
-      return if (enabled) {
+    fun getMcp23017DefaultPorts(): List<Int> =
+      if (enabled) {
         listOf("20", "21", "22", "23", "24", "25", "26", "27").map { it.toInt(16) }
       } else {
         listOf("20", "21", "22", "23").map { it.toInt(16) }
       }
-    }
   }
 
   data class ComponentsConfiguration(

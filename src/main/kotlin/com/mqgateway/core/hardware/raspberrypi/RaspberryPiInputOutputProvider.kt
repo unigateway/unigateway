@@ -23,33 +23,36 @@ class RaspberryPiInputOutputProvider(
 
   override fun getBinaryOutput(connector: RaspberryPiConnector): RaspberryPiDigitalPinOutput {
     val digitalOutputDevice =
-      DigitalOutputDevice.Builder.builder(connector.gpio)
+      DigitalOutputDevice.Builder
+        .builder(connector.gpio)
         .build()
     return RaspberryPiDigitalPinOutput(digitalOutputDevice)
   }
 
   override fun getFloatInput(connector: RaspberryPiConnector): RaspberryPiAnalogPinInput {
     val analogInputDevice =
-      AnalogInputDevice.Builder.builder(connector.gpio)
+      AnalogInputDevice.Builder
+        .builder(connector.gpio)
         .build()
     return RaspberryPiAnalogPinInput(analogInputDevice)
   }
 
   override fun getFloatOutput(connector: RaspberryPiConnector): RaspberryPiAnalogPinOutput {
     val analogOutputDevice =
-      AnalogOutputDevice.Builder.builder(connector.gpio)
+      AnalogOutputDevice.Builder
+        .builder(connector.gpio)
         .build()
     return RaspberryPiAnalogPinOutput(analogOutputDevice)
   }
 
-  fun convert(pullUpDown: PullUpDown): GpioPullUpDown {
-    return when (pullUpDown) {
+  fun convert(pullUpDown: PullUpDown): GpioPullUpDown =
+    when (pullUpDown) {
       PullUpDown.PULL_UP -> {
         GpioPullUpDown.PULL_UP
       }
+
       PullUpDown.PULL_DOWN -> {
         GpioPullUpDown.PULL_DOWN
       }
     }
-  }
 }

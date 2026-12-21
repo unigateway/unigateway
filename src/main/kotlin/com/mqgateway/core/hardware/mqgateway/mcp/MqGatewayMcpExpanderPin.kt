@@ -27,6 +27,9 @@ class MqGatewayMcpExpanderInputPin(
   }
 }
 
-class MqGatewayExpanderPinStateChangeEvent(val previousState: BinaryState, val newState: BinaryState) : BinaryStateChangeEvent {
+class MqGatewayExpanderPinStateChangeEvent(
+  val previousState: BinaryState,
+  val newState: BinaryState,
+) : BinaryStateChangeEvent {
   override fun newState() = newState
 }

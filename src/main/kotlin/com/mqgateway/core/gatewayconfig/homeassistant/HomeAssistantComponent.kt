@@ -37,7 +37,9 @@ data class HomeAssistantDevice(
   @field:JsonProperty("suggested_area") val suggestedArea: String? = null,
 )
 
-enum class HomeAssistantComponentType(val value: String) {
+enum class HomeAssistantComponentType(
+  val value: String,
+) {
   LIGHT("light"),
   SWITCH("switch"),
   SELECT("select"),
@@ -74,16 +76,16 @@ data class HomeAssistantSwitch(
   @field:JsonProperty("device_class")
   val deviceClassOutput: String? = if (deviceClass != DeviceClass.NONE) deviceClass.value else null
 
-  enum class DeviceClass(val value: String) {
+  enum class DeviceClass(
+    val value: String,
+  ) {
     NONE("None"),
     OUTLET("outlet"),
     SWITCH("switch"),
     ;
 
     companion object {
-      fun fromValue(value: String): DeviceClass? {
-        return DeviceClass.values().find { it.value == value }
-      }
+      fun fromValue(value: String): DeviceClass? = DeviceClass.values().find { it.value == value }
     }
   }
 }
@@ -112,7 +114,9 @@ data class HomeAssistantBinarySensor(
   @field:JsonProperty("device_class")
   val deviceClassOutput: String? = if (deviceClass != DeviceClass.NONE) deviceClass.value else null
 
-  enum class DeviceClass(val value: String) {
+  enum class DeviceClass(
+    val value: String,
+  ) {
     NONE("None"),
     BATTERY("battery"),
     BATTERY_CHARGING("battery_charging"),
@@ -145,9 +149,7 @@ data class HomeAssistantBinarySensor(
     ;
 
     companion object {
-      fun fromValue(value: String): DeviceClass? {
-        return DeviceClass.values().find { it.value == value }
-      }
+      fun fromValue(value: String): DeviceClass? = DeviceClass.values().find { it.value == value }
     }
   }
 }
@@ -167,7 +169,9 @@ data class HomeAssistantSensor(
   @field:JsonProperty("device_class")
   val deviceClassOutput: String? = if (deviceClass != DeviceClass.NONE) deviceClass.value else null
 
-  enum class DeviceClass(val value: String) {
+  enum class DeviceClass(
+    val value: String,
+  ) {
     NONE("None"),
     APPARENT_POWER("apparent_power"),
     AQI("aqi"),
@@ -220,9 +224,7 @@ data class HomeAssistantSensor(
     WIND_SPEED("wind_speed"),
     ;
 
-    override fun toString(): String {
-      return value
-    }
+    override fun toString(): String = value
   }
 }
 

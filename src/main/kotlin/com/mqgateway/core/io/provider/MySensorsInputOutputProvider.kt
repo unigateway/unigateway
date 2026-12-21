@@ -20,20 +20,14 @@ interface MySensorsInputOutputProvider {
   fun getFloatOutput(connector: MySensorsConnector): FloatOutput
 }
 
-class DefaultMySensorsInputOutputProvider(private val serialConnection: MySensorsSerialConnection) : MySensorsInputOutputProvider {
-  override fun getBinaryInput(connector: MySensorsConnector): BinaryInput {
-    return MySensorBinaryInput(serialConnection, connector)
-  }
+class DefaultMySensorsInputOutputProvider(
+  private val serialConnection: MySensorsSerialConnection,
+) : MySensorsInputOutputProvider {
+  override fun getBinaryInput(connector: MySensorsConnector): BinaryInput = MySensorBinaryInput(serialConnection, connector)
 
-  override fun getBinaryOutput(connector: MySensorsConnector): BinaryOutput {
-    return MySensorBinaryOutput(serialConnection, connector)
-  }
+  override fun getBinaryOutput(connector: MySensorsConnector): BinaryOutput = MySensorBinaryOutput(serialConnection, connector)
 
-  override fun getFloatInput(connector: MySensorsConnector): FloatInput {
-    return MySensorFloatInput(serialConnection, connector)
-  }
+  override fun getFloatInput(connector: MySensorsConnector): FloatInput = MySensorFloatInput(serialConnection, connector)
 
-  override fun getFloatOutput(connector: MySensorsConnector): FloatOutput {
-    return MySensorFloatOutput(serialConnection, connector)
-  }
+  override fun getFloatOutput(connector: MySensorsConnector): FloatOutput = MySensorFloatOutput(serialConnection, connector)
 }

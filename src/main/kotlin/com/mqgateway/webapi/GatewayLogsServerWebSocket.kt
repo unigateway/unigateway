@@ -13,7 +13,9 @@ import io.micronaut.websocket.annotation.ServerWebSocket
 private val LOGGER = KotlinLogging.logger {}
 
 @ServerWebSocket("/logs/{clientId}")
-class GatewayLogsServerWebSocket(private val logsWebSocketPublisher: LogsWebSocketPublisher) {
+class GatewayLogsServerWebSocket(
+  private val logsWebSocketPublisher: LogsWebSocketPublisher,
+) {
   @OnOpen
   fun onOpen(
     clientId: String,
@@ -40,9 +42,18 @@ class GatewayLogsServerWebSocket(private val logsWebSocketPublisher: LogsWebSock
   }
 
   @Serdeable
-  data class Log(val message: String, val time: Long, val level: String, val loggerName: String)
+  data class Log(
+    val message: String,
+    val time: Long,
+    val level: String,
+    val loggerName: String,
+  )
 
-  class LogMessage(log: Log) : GatewayServerWebSocket.MessageWrapper<Log>(LOG, log)
+  class LogMessage(
+    log: Log,
+  ) : GatewayServerWebSocket.MessageWrapper<Log>(LOG, log)
 
-  class InitialLogsMessage(initialLogs: List<Log>) : GatewayServerWebSocket.MessageWrapper<List<Log>>(INITIAL_LOGS, initialLogs)
+  class InitialLogsMessage(
+    initialLogs: List<Log>,
+  ) : GatewayServerWebSocket.MessageWrapper<List<Log>>(INITIAL_LOGS, initialLogs)
 }

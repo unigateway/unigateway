@@ -101,7 +101,9 @@ class HomieDevice(
       .publishAsync(MqttMessage("$baseTopic/\$state", newState.value, HOMIE_CONFIGURATION_MQTT_MESSAGES_QOS, true))
   }
 
-  enum class State(val value: String) {
+  enum class State(
+    val value: String,
+  ) {
     INIT("init"),
     READY("ready"),
     DISCONNECTED("disconnected"),
@@ -209,7 +211,8 @@ data class HomieProperty(
     if (retained) {
       LOGGER.debug { "Trying to read current status of ${this.nodeId}.${this.id} from MQTT" }
       (mqttClient ?: throw IllegalStateException("MQTT client is not instantiated. Call setup() first."))
-        .read(baseTopic)?.let {
+        .read(baseTopic)
+        ?.let {
           homieReceiver.initProperty(nodeId, id, it)
         }
     }
@@ -234,7 +237,9 @@ data class HomieProperty(
     COLOR,
   }
 
-  enum class Unit(val value: String) {
+  enum class Unit(
+    val value: String,
+  ) {
     CELSIUS("°C"),
     FAHRENHEIT("°F"),
     DEGREE("°"),

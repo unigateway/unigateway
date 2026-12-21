@@ -18,31 +18,25 @@ interface SystemInfoProvider {
 class OshiSystemInfoProvider : SystemInfoProvider {
   private val systemInfo: SystemInfo = SystemInfo()
 
-  override fun getCpuTemperature(): Float {
-    return systemInfo.hardware.sensors.cpuTemperature.toFloat()
-  }
+  override fun getCpuTemperature(): Float =
+    systemInfo.hardware.sensors.cpuTemperature
+      .toFloat()
 
-  override fun getMemoryFree(): Long {
-    return systemInfo.hardware.memory.available
-  }
+  override fun getMemoryFree(): Long = systemInfo.hardware.memory.available
 
-  override fun getUptime(): Duration {
-    return Duration.ofSeconds(systemInfo.operatingSystem.systemUptime)
-  }
+  override fun getUptime(): Duration = Duration.ofSeconds(systemInfo.operatingSystem.systemUptime)
 
-  override fun getIPAddresses(): String {
-    return systemInfo.hardware.networkIFs
+  override fun getIPAddresses(): String =
+    systemInfo.hardware.networkIFs
       .flatMap { it.iPv4addr.toList() }
       .joinToString()
-  }
 
-  override fun getSummary(): String {
-    return """
-      System info
-      CPU temperature: ${getCpuTemperature()} 
-      Free memory: ${getMemoryFree()}
-      Uptime: ${getUptime()}
-      IP address: ${getIPAddresses()}
-      """.trimIndent()
-  }
+  override fun getSummary(): String =
+    """
+    System info
+    CPU temperature: ${getCpuTemperature()} 
+    Free memory: ${getMemoryFree()}
+    Uptime: ${getUptime()}
+    IP address: ${getIPAddresses()}
+    """.trimIndent()
 }
