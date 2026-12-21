@@ -7,7 +7,6 @@ buildscript {
       // Security floors for libraries that build plugins bring in transitively
       classpath("org.codehaus.plexus:plexus-utils:4.0.3") // shadow 8.3.x ships 4.0.2
       classpath("com.fasterxml.jackson.core:jackson-databind:2.21.7") // node-gradle 7.1.0 ships 2.14.2
-      classpath("com.fasterxml.jackson.core:jackson-core:2.21.7")
     }
   }
 }
@@ -17,9 +16,9 @@ plugins {
   kotlin("jvm") version libs.versions.kotlin
   kotlin("plugin.allopen") version libs.versions.kotlin
   kotlin("plugin.serialization") version libs.versions.kotlin
-  id("com.google.devtools.ksp") version "2.1.21-2.0.2"
+  id("com.google.devtools.ksp") version libs.versions.ksp
   id("com.gradleup.shadow") version "8.3.6"
-  id("io.micronaut.minimal.application") version "4.5.3"
+  id("io.micronaut.minimal.application") version "4.6.2"
   id("org.jlleitschuh.gradle.ktlint") version "12.3.0"
   id("pl.allegro.tech.build.axion-release") version "1.21.5"
   id("com.github.node-gradle.node") version "7.1.0"
@@ -51,7 +50,7 @@ dependencies {
   implementation("org.jetbrains.kotlinx:kotlinx-serialization-cbor:1.8.1")
 
   // YAML parsing
-  implementation("com.networknt:json-schema-validator:1.5.7")
+  implementation("com.networknt:json-schema-validator")
   implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml")
   implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
 
@@ -80,10 +79,11 @@ dependencies {
   testImplementation("org.apache.groovy:groovy-json")
   testImplementation("org.apache.groovy:groovy-yaml")
   testImplementation("org.objenesis:objenesis:3.4")
-  testImplementation("net.bytebuddy:byte-buddy:1.17.5")
+  testImplementation("net.bytebuddy:byte-buddy")
   testImplementation(platform("org.testcontainers:testcontainers-bom:1.21.4"))
   testImplementation("org.testcontainers:spock")
-  testRuntimeOnly("commons-codec:commons-codec:1.23.0") // needed by commons-compress 1.26+, which Testcontainers 1.x pulls without its dependencies
+  // The platform manages commons-compress 1.26.0, which leaves out commons-codec that Testcontainers needs
+  testRuntimeOnly("org.apache.commons:commons-compress:1.28.0")
   testImplementation("io.micronaut:micronaut-http-client")
 }
 
