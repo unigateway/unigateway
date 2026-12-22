@@ -4,8 +4,7 @@ import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 buildscript {
   dependencies {
     constraints {
-      // Security floors for libraries that build plugins bring in transitively
-      classpath("org.codehaus.plexus:plexus-utils:4.0.3") // shadow 8.3.x ships 4.0.2
+      // Security floor for a library that a build plugin brings in transitively
       classpath("com.fasterxml.jackson.core:jackson-databind:2.21.7") // node-gradle 7.1.0 ships 2.14.2
     }
   }
@@ -17,9 +16,9 @@ plugins {
   kotlin("plugin.allopen") version libs.versions.kotlin
   kotlin("plugin.serialization") version libs.versions.kotlin
   id("com.google.devtools.ksp") version libs.versions.ksp
-  id("com.gradleup.shadow") version "8.3.6"
+  id("com.gradleup.shadow") version "9.6.1"
   id("io.micronaut.minimal.application") version "4.6.2"
-  id("org.jlleitschuh.gradle.ktlint") version "12.3.0"
+  id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
   id("pl.allegro.tech.build.axion-release") version "1.21.5"
   id("com.github.node-gradle.node") version "7.1.0"
 }
@@ -122,7 +121,18 @@ micronaut {
 
 tasks.shadowJar {
   dependsOn("copyWebApp")
+  // Shadow 9 applies the duplicates strategy before its transformers see the files, and the Micronaut plugin
+  // sets the task default to WARN, which writes every duplicate into the JAR. So set the strategy per file:
+  // the files that Shadow's transformers handle all get through, and of any other file only the first copy is kept.
+  val handledByTransformers = listOf("META-INF/services/**", "**/*.kotlin_module")
+  filesMatching(handledByTransformers) {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+  }
+  filesNotMatching(handledByTransformers) {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+  }
   mergeServiceFiles()
+  failOnDuplicateEntries = true
 }
 
 scmVersion {
