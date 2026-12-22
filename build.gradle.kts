@@ -81,8 +81,10 @@ dependencies {
   testImplementation("net.bytebuddy:byte-buddy")
   testImplementation(platform("org.testcontainers:testcontainers-bom:1.21.4"))
   testImplementation("org.testcontainers:spock")
-  // The platform manages commons-compress 1.26.0, which leaves out commons-codec that Testcontainers needs
-  testRuntimeOnly("org.apache.commons:commons-compress:1.28.0")
+  constraints {
+    // The platform manages commons-compress 1.26.0, which leaves out commons-codec that Testcontainers needs
+    testImplementation("org.apache.commons:commons-compress:1.28.0")
+  }
   testImplementation("io.micronaut:micronaut-http-client")
 }
 
